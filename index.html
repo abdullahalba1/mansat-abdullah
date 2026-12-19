@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة عبدالله التقنية — إدارة صناع المحتوى</title>
+<meta name="claude:search" content="منصة عبدالله التقنية: منصة إدارية احترافية لصناع المحتوى على منصات التواصل الاجتماعي بتصميم زجاجي عربي. تشمل لوحة تحكم بالإحصائيات، جدولة منشورات، تخطيط محتوى، إدارة مشاريع ومهام، تحليلات الجمهور، وإدارة الحسابات الرقمية. واجهة RTL داكنة أنيقة بشعار كاليجرافي.">
+<meta name="theme-color" content="#060606">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="منصة عبدالله">
+<meta name="application-name" content="منصة عبدالله">
+<link rel="icon" href="brand-mark.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="brand-mark.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Rakkas&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+@font-face{
+  font-family:'Thmanyah Serif Text';
+  src:url('thmanyah-serif-text-bold.otf') format('opentype');
+  font-weight:400 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --bg-0:#060606;
+  --bg-1:#0c0c0c;
+  --bg-2:#111111;
+  --surface:#111111;
+  --surface-raised:#1a1a1a;
+  --surface-field:#1f1f1f;
+  --accent:#38bdf8;
+  --accent-2:#0369a1;
+  --accent-deep:#075985;
+  --accent-glow:rgba(56,189,248,.45);
+  --gold:#e6c87a;
+  --teal:#1A4C59;
+  --text:#f5f5f5;
+  --text-dim:#a8a8a8;
+  --text-mute:#6b6b6b;
+  --glass:#141414;
+  --glass-strong:#1c1c1c;
+  --glass-brd:rgba(255,255,255,.06);
+  --glass-brd-strong:rgba(255,255,255,.12);
+  --ok:#5ee6a8;
+  --warn:#ffb86b;
+  --danger:#ff6b8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Thmanyah Serif Text','IBM Plex Sans Arabic',system-ui,sans-serif;
+  background:var(--bg-0);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+  font-weight:400;
+}
+input,textarea,select,button{font-family:inherit}
+/* ambient background */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:#060606;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url('brand-mark.png') center center no-repeat;
+  background-size:min(92vmin, 1100px) auto;
+  opacity:.22;
+  filter:brightness(1.15) drop-shadow(0 20px 60px rgba(0,0,0,.6));
+}
+
+/* Glass primitive — now a matte raised card */
+.glass{
+  background:linear-gradient(145deg,#161616 0%,#0b0b0b 100%);
+  border:1px solid var(--glass-brd);
+  border-radius:20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.04),
+    0 20px 50px rgba(0,0,0,.6),
+    0 4px 12px rgba(0,0,0,.4);
+}
+.glass-strong{
+  background:linear-gradient(145deg,#1c1c1c 0%,#0f0f0f 100%);
+  border:1px solid var(--glass-brd-strong);
+}
+/* Raised input/select/textarea everywhere — matte-black + brand-mark watermark 50% + deep shadow */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+select, textarea{
+  background:linear-gradient(145deg,#1f1f1f 0%,#131313 100%) !important;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:12px;
+  padding:11px 13px;
+  font-size:14px;
+  outline:none;
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.75),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 10px 24px rgba(0,0,0,.55),
+    0 3px 8px rgba(0,0,0,.4),
+    0 1px 0 rgba(255,255,255,.04) !important;
+  transition:border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:rgba(56,189,248,.45) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.75),
+    0 0 0 4px rgba(56,189,248,.14),
+    0 10px 28px rgba(56,189,248,.22),
+    0 4px 10px rgba(0,0,0,.5) !important;
+}
+input::placeholder, textarea::placeholder{color:var(--text-mute)}
+.head-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 14px;border-radius:12px;font-size:13px;
+  background:linear-gradient(145deg,#1a1a1a 0%,#0b0b0b 100%);
+  border:1px solid var(--glass-brd);color:var(--text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 10px rgba(0,0,0,.5);
+}
+.head-chip i{font-size:13px}
+
+/* Layout */
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:18px;
+  padding:18px;
+  min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+  position:sticky;top:18px;
+  height:calc(100vh - 36px);
+  padding:22px 16px;
+  display:flex;flex-direction:column;gap:18px;
+  border-radius:24px;
+}
+.brand{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:14px 10px 18px;
+  border-bottom:1px solid var(--glass-brd);
+}
+.brand-logo{
+  width:88px;height:88px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:22px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  border:1px solid var(--glass-brd-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 8px 30px rgba(56,189,248,.25);
+  position:relative;
+  overflow:hidden;
+}
+.brand-logo::after{
+  content:"";position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg, transparent, rgba(56,189,248,.25), transparent 30%);
+  animation:halo 8s linear infinite;
+}
+.brand-logo img{width:62px;height:62px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 10px rgba(255,255,255,.3))}
+@keyframes halo{to{transform:rotate(360deg)}}
+.brand-name{font-family:'Rakkas',serif;font-size:28px;letter-spacing:.5px;color:#fff;text-shadow:0 2px 20px rgba(56,189,248,.5)}
+.brand-tag{font-size:11px;color:var(--text-mute);letter-spacing:2px}
+
+.nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow-y:auto;padding-left:4px}
+.nav::-webkit-scrollbar{width:4px}
+.nav::-webkit-scrollbar-thumb{background:var(--glass-brd-strong);border-radius:4px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:14px;cursor:pointer;
+  color:var(--text-dim);font-size:14px;font-weight:500;
+  transition:all .25s ease;
+  border:1px solid transparent;
+  position:relative;
+}
+.nav-item i,.nav-item .nav-logo{width:20px;height:20px;line-height:20px;text-align:center;font-size:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-tabs{display:flex;gap:8px;margin-bottom:18px;padding:5px;background:var(--glass);border:1px solid var(--glass-brd);border-radius:14px;width:fit-content}
+.acc-tab{padding:9px 20px;border:none;background:transparent;color:var(--text-dim);border-radius:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.acc-tab:hover{color:var(--text)}
+.acc-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#042233;box-shadow:0 6px 18px rgba(3,105,161,.4)}
+.nav-item .nav-logo{width:26px;height:26px;margin:-3px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
+.nav-item.active .nav-logo{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,255,255,.35))}
+.nav-item:hover{background:var(--glass);color:var(--text)}
+.nav-item.active{
+  background:linear-gradient(135deg, rgba(56,189,248,.25), rgba(3,105,161,.1));
+  color:#fff;
+  border-color:rgba(56,189,248,.3);
+  box-shadow:0 4px 20px rgba(56,189,248,.2);
+}
+.nav-item.active::before{
+  content:"";position:absolute;right:-16px;top:50%;transform:translateY(-50%);
+  width:3px;height:20px;border-radius:3px;background:var(--accent);
+  box-shadow:0 0 12px var(--accent-glow);
+}
+.nav-badge{margin-right:auto;background:var(--accent);color:#1a0f33;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+
+.sidebar-footer{padding:14px;border-top:1px solid var(--glass-brd);display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a0f33;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;color:var(--text-mute)}
+
+/* Main */
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* Topbar */
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:14px 20px;
+  border-radius:20px;
+}
+.search-field{
+  flex:1;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--glass-brd);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  transition:all .2s;
+}
+.search-field:focus-within{border-color:rgba(56,189,248,.4);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(56,189,248,.1)}
+.search-field i{color:var(--text-mute)}
+.search-field input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;font-size:14px}
+.search-field input::placeholder{color:var(--text-mute)}
+.search-field kbd{font-family:monospace;font-size:11px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--text-mute);border:1px solid var(--glass-brd)}
+
+.icon-btn{
+  width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  border-radius:12px;background:var(--glass);border:1px solid var(--glass-brd);
+  color:var(--text-dim);cursor:pointer;transition:all .2s;position:relative;
+}
+.icon-btn:hover{color:#fff;background:var(--glass-strong);transform:translateY(-1px)}
+.icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--bg-1)}
+
+.primary-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent));
+  color:#fff;border:none;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(3,105,161,.35),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:all .2s;
+}
+.primary-btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(3,105,161,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* Page title row */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 8px}
+.page-title{display:flex;flex-direction:column;gap:4px}
+.page-title h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.page-title .subtitle{font-size:13px;color:var(--text-dim)}
+.breadcrumb{font-size:12px;color:var(--text-mute);display:flex;align-items:center;gap:8px}
+.breadcrumb .sep{color:var(--text-mute)}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{padding:20px;border-radius:20px;position:relative;overflow:hidden}
+.kpi .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kpi-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--glass-brd);
+  font-size:16px;
+}
+.kpi .k1 .kpi-icon{color:#38bdf8}
+.kpi .k2 .kpi-icon{color:#5ee6a8}
+.kpi .k3 .kpi-icon{color:#ffb86b}
+.kpi .k4 .kpi-icon{color:#e6c87a}
+.kpi-label{font-size:12px;color:var(--text-dim);font-weight:500}
+.kpi-value{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-top:4px}
+.kpi-meta{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.chip.up{background:rgba(94,230,168,.14);color:var(--ok);border:1px solid rgba(94,230,168,.25)}
+.chip.down{background:rgba(255,107,138,.14);color:var(--danger);border:1px solid rgba(255,107,138,.25)}
+.kpi-spark{position:absolute;inset:auto 0 0 0;height:50px;opacity:.5;pointer-events:none}
+
+/* Icons color accent */
+.i-purple{color:var(--accent)}
+.i-green{color:var(--ok)}
+.i-amber{color:var(--warn)}
+.i-gold{color:var(--gold)}
+
+/* Content grid */
+.grid-main{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.card{padding:22px;border-radius:22px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.card-title i{color:var(--accent)}
+.card-sub{font-size:12px;color:var(--text-mute);margin-top:2px}
+.card-actions{display:flex;gap:6px}
+.tab-pill{padding:6px 12px;font-size:12px;border-radius:10px;background:transparent;border:1px solid var(--glass-brd);color:var(--text-dim);cursor:pointer;font-family:inherit;transition:all .2s}
+.tab-pill.active{background:var(--glass-strong);color:#fff;border-color:rgba(56,189,248,.4)}
+.tab-pill:hover{color:#fff}
+
+.chart-wrap{height:280px;position:relative}
+
+/* Accounts list */
+.accounts{display:flex;flex-direction:column;gap:12px}
+.account{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--glass-brd);
+  transition:all .2s;
+}
+.account:hover{background:rgba(255,255,255,.06);border-color:var(--glass-brd-strong)}
+.acc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.acc-ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}
+.acc-tw{background:#000}
+.acc-tt{background:#000}
+.acc-yt{background:#ff0000}
+.acc-sc{background:linear-gradient(135deg,#1877f2,#0a66c2)}
+.acc-info{flex:1;min-width:0}
+.acc-handle{font-size:13px;font-weight:600}
+.acc-sub{font-size:11px;color:var(--text-mute);display:flex;gap:10px;margin-top:2px}
+.acc-metric{font-size:14px;font-weight:700;color:#fff}
+.acc-metric small{display:block;font-size:10px;color:var(--text-mute);font-weight:400}
+
+/* Upcoming posts */
+.posts{display:flex;flex-direction:column;gap:10px}
+.post-row{
+  display:flex;gap:12px;padding:12px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--glass-brd);
+  transition:all .2s;
+}
+.post-row:hover{background:rgba(255,255,255,.06)}
+.post-thumb{
+  width:52px;height:52px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(56,189,248,.3),rgba(230,200,122,.2));
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;
+  border:1px solid var(--glass-brd);
+}
+.post-body{flex:1;min-width:0}
+.post-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11px;color:var(--text-mute)}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sd-scheduled{background:var(--accent)}
+.sd-draft{background:var(--warn)}
+.sd-review{background:var(--gold)}
+.sd-published{background:var(--ok)}
+
+/* Kanban */
+/* === New Tasks design === */
+.tk-mini{text-align:center;padding:12px 10px;border-left:1px solid var(--glass-brd)}
+.tk-mini:first-child{border-left:none}
+.tk-mini-ic{font-size:24px;margin-bottom:8px}
+.tk-mini-val{font-size:34px;font-weight:800;line-height:1;margin-bottom:6px}
+.tk-mini-lbl{font-size:12px;color:var(--text-dim)}
+.tk-ring{position:relative;width:140px;height:140px;margin:0 auto}
+.tk-ring-pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tk-ring-pct b{font-size:26px;font-weight:800;color:var(--ok)}
+.tk-ring-pct span{font-size:11px;color:var(--text-mute);margin-top:3px}
+.tk-periods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.tk-per{background:linear-gradient(145deg,#161616,#0b0b0b);border:1px solid var(--glass-brd);border-radius:14px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 24px rgba(0,0,0,.4)}
+.tk-per-head{font-size:14px;font-weight:700;text-align:left;margin-bottom:10px;color:var(--text)}
+.tk-per-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-dim);margin-bottom:4px}
+.tk-per-row b{color:var(--text);font-size:16px;font-weight:700}
+.tk-per-add::before, .tk-per-done::before{content:"● ";color:var(--accent);font-size:9px;margin-left:4px}
+.tk-per-done::before{color:var(--ok)}
+.tk-per-bar{height:4px;background:rgba(255,255,255,.05);border-radius:999px;margin-top:10px;overflow:hidden}
+.tk-per-bar > div{height:100%;background:linear-gradient(90deg,var(--ok),#2ecc71);border-radius:999px;transition:width .4s}
+.tk-banner{background:linear-gradient(90deg,rgba(94,230,168,.15),rgba(46,204,113,.05));border:1px solid rgba(94,230,168,.3);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--ok);font-size:14px}
+.tk-pager{display:flex;align-items:center;gap:10px}
+.tk-grid-head{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px;margin-bottom:-2px}
+@media(max-width:1024px){.tk-grid-head{grid-template-columns:1fr}.tk-grid-head > *:nth-child(2){display:none}}
+.tk-head-row{background:linear-gradient(145deg,#0f1a26,#0a1420) !important;padding:10px 14px !important;font-size:11px;color:var(--text-mute);font-weight:700;box-shadow:none !important;border-color:var(--glass-brd) !important;text-align:center}
+.tk-head-row > *{text-align:center}
+.tk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+@media(max-width:1024px){.tk-grid{grid-template-columns:1fr}}
+.tk-card{display:grid;grid-template-columns:28px 1fr 80px 30px 30px 30px 28px 28px;gap:7px;align-items:center;padding:12px 14px;background:linear-gradient(145deg,#141414,#0d0d0d);border:1px solid var(--glass-brd);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 6px 14px rgba(0,0,0,.35)}
+.tk-card.done{background:linear-gradient(145deg,rgba(94,230,168,.12),rgba(46,204,113,.03));border-color:rgba(94,230,168,.22)}
+.tk-card .tk-seq{font-size:11px;font-weight:700;color:var(--text-mute);text-align:center}
+.tk-card .tk-title{font-weight:600;font-size:13px;color:var(--text);min-width:0}
+.tk-card.done .tk-title{color:var(--text)}
+.tk-card .tk-title small{display:block;color:var(--accent);font-size:11px;font-weight:500;cursor:pointer;margin-top:2px}
+.tk-card .tk-title .tk-note-inline{display:block;color:var(--text-mute);font-size:11px;font-weight:400;margin-top:2px}
+.tk-actions{display:flex;gap:4px}
+.tk-table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px}
+.tk-table th{font-size:12px;color:var(--text-dim);text-align:center;padding:10px;font-weight:700;background:linear-gradient(145deg,#0f1a26,#0a1420);border-top:1px solid var(--glass-brd);border-bottom:1px solid var(--glass-brd)}
+.tk-table th:first-child{border-right:1px solid var(--glass-brd);border-radius:0 10px 10px 0}
+.tk-table th:last-child{border-left:1px solid var(--glass-brd);border-radius:10px 0 0 10px}
+.tk-table td{padding:10px;font-size:13px;text-align:center;background:linear-gradient(145deg,#141414,#0d0d0d);border-top:1px solid var(--glass-brd);border-bottom:1px solid var(--glass-brd);color:var(--text)}
+.tk-table td:first-child{border-right:1px solid var(--glass-brd);border-radius:0 10px 10px 0}
+.tk-table td:last-child{border-left:1px solid var(--glass-brd);border-radius:10px 0 0 10px}
+.tk-table tr.done td{background:linear-gradient(145deg,rgba(94,230,168,.14),rgba(46,204,113,.04));border-color:rgba(94,230,168,.18)}
+.tk-table tr.done td .tk-title{color:var(--text)}
+.tk-table .tk-title{font-weight:600;text-align:right}
+.tk-table .tk-title small{display:block;color:var(--accent);font-size:11px;font-weight:500;cursor:pointer;margin-top:2px}
+.tk-ck{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;border:2px solid rgba(255,255,255,.14);background:transparent;cursor:pointer;transition:.15s;color:transparent;font-size:14px;line-height:1}
+.tk-ck.on-done{background:linear-gradient(145deg,#5ee6a8,#2ecc71);border-color:#5ee6a8;color:#042233}
+.tk-ck.on-no{background:linear-gradient(145deg,#ff6b8a,#ef4b6d);border-color:#ff6b8a;color:#fff}
+.tk-ck.on-part{background:linear-gradient(145deg,#ffb86b,#ff8c42);border-color:#ffb86b;color:#2a1a08}
+.tk-date{color:var(--accent);font-weight:700;font-size:12px;background:linear-gradient(145deg,rgba(56,189,248,.15),rgba(3,105,161,.08));padding:5px 10px;border-radius:8px;display:inline-block;direction:ltr}
+.day-group{margin-bottom:18px}
+.day-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(145deg,#1a1a1a,#0d0d0d);border:1px solid var(--glass-brd);border-radius:14px;margin-bottom:8px}
+.day-head .d-date{font-weight:700;font-size:14px;color:var(--text)}
+.day-head .d-date small{color:var(--text-mute);font-weight:500;margin-right:8px;font-size:11px}
+.day-head .d-count{font-size:11px;color:var(--text-dim);background:rgba(56,189,248,.14);padding:4px 10px;border-radius:999px}
+.task-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(145deg,#161616,#0e0e0e);border:1px solid var(--glass-brd);border-radius:12px;margin-bottom:6px;transition:transform .15s}
+.task-row:hover{transform:translateX(-2px)}
+.task-row.done{opacity:.55}
+.task-row.done .t-title{text-decoration:line-through;color:var(--text-mute)}
+.task-check{width:22px;height:22px;min-width:22px;border-radius:7px;border:2px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;transition:.15s;color:transparent;font-size:12px}
+.task-check.on{background:linear-gradient(145deg,var(--accent),var(--accent-2));border-color:var(--accent);color:#042233}
+.task-seq{font-size:11px;color:var(--text-mute);min-width:22px;font-weight:700}
+.t-title{flex:1;font-size:14px;color:var(--text);font-weight:500}
+.t-note{font-size:11px;color:var(--text-mute);margin-top:2px}
+.t-del{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--text-mute);width:28px;height:28px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.t-del:hover{color:var(--danger);border-color:rgba(255,107,138,.3)}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kcol{padding:14px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd);min-height:300px}
+.kcol-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px}
+.kcol-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.kcol-count{background:var(--glass);padding:2px 8px;border-radius:999px;font-size:11px;color:var(--text-dim)}
+.kcol-empty{padding:30px 10px;text-align:center;color:var(--text-mute);font-size:12px;line-height:1.7;border:1px dashed var(--glass-brd);border-radius:14px;background:rgba(255,255,255,.015)}
+.kcol-empty i{font-size:26px;color:var(--accent);opacity:.6;display:block;margin-bottom:10px}
+.kcol-empty p{margin:0}
+.view-empty{padding:70px 24px;text-align:center;color:var(--text-mute);font-size:14px;line-height:1.9;border:1px dashed var(--glass-brd);border-radius:22px;background:rgba(255,255,255,.02)}
+.view-empty i.ic{font-size:44px;color:var(--accent);opacity:.55;display:block;margin-bottom:18px}
+.view-empty h3{color:var(--text);font-size:17px;margin:0 0 6px}
+.view-empty p{margin:0 auto 20px;max-width:380px}
+.view-empty .primary-btn{margin:0 auto}
+.kcard{
+  padding:12px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid var(--glass-brd);margin-bottom:10px;cursor:grab;
+  transition:all .2s;
+}
+.kcard:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.kcard-tag{font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;display:inline-block}
+.kt-video{background:rgba(56,189,248,.2);color:#bae6fd}
+.kt-post{background:rgba(94,230,168,.15);color:var(--ok)}
+.kt-reel{background:rgba(255,184,107,.15);color:var(--warn)}
+.kt-article{background:rgba(230,200,122,.15);color:var(--gold)}
+.kcard-title{font-size:13px;font-weight:600;margin:8px 0 6px;line-height:1.4}
+.kcard-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-mute)}
+.kcard-foot .avatars{display:flex}
+.kcard-foot .avatars > div{width:22px;height:22px;border-radius:50%;border:2px solid var(--bg-1);margin-right:-6px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#1a0f33}
+
+/* Calendar */
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:10px}
+.cal-dow{text-align:center;font-size:11px;color:var(--text-mute);font-weight:600;padding:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-cell{
+  min-height:88px;padding:8px;border-radius:12px;
+  background:rgba(255,255,255,.02);border:1px solid var(--glass-brd);
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;transition:all .2s;
+}
+.cal-cell:hover{background:rgba(255,255,255,.05)}
+.cal-cell.other{opacity:.35}
+.cal-cell.today{border-color:var(--accent);background:rgba(56,189,248,.08)}
+.cal-num{font-size:12px;font-weight:600;color:var(--text-dim)}
+.cal-today .cal-num{color:var(--accent)}
+.cal-chip{
+  font-size:10px;padding:3px 6px;border-radius:5px;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cc-ig{background:rgba(253,29,29,.18);color:#ff8787}
+.cc-tt{background:rgba(255,255,255,.12);color:#fff}
+.cc-yt{background:rgba(255,0,0,.18);color:#ff8787}
+.cc-tw{background:rgba(29,161,242,.18);color:#80c6f7}
+
+/* audience segments */
+.seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg{padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd)}
+.seg-label{font-size:12px;color:var(--text-dim);margin-bottom:8px}
+.seg-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.seg-bar > div{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.seg-num{font-size:20px;font-weight:700;margin-top:6px}
+
+/* Views */
+.view{display:none;flex-direction:column;gap:18px}
+.view.active{display:flex}
+
+/* progress */
+.prog-list{display:flex;flex-direction:column;gap:14px}
+.prog-item{display:flex;align-items:center;gap:12px}
+.prog-logo{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+.prog-body{flex:1;min-width:0}
+.prog-title{font-size:13px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog-bar > div{height:100%;border-radius:3px}
+
+/* ideas feed */
+.idea{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd);margin-bottom:10px;cursor:pointer;transition:all .2s;position:relative}
+.idea:hover{background:rgba(255,255,255,.06);border-color:rgba(56,189,248,.3)}
+.idea-head{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-mute);margin-bottom:6px}
+.idea-title{font-size:13px;font-weight:600;line-height:1.5}
+.idea-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tag-pill{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.12);color:#bae6fd;border:1px solid rgba(56,189,248,.2)}
+
+/* Scroll everywhere */
+.scroll{overflow-y:auto;max-height:420px;padding-left:4px}
+.scroll::-webkit-scrollbar{width:4px}
+.scroll::-webkit-scrollbar-thumb{background:var(--glass-brd-strong);border-radius:4px}
+
+/* === TRACKER / CHANNEL additions === */
+.primary-nav{position:relative}
+.primary-nav::after{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+.period-filter{display:inline-flex;gap:4px;background:var(--glass);border:1px solid var(--glass-brd);border-radius:14px;padding:4px}
+.period-filter button{background:transparent;border:none;color:var(--text-dim);padding:7px 14px;font-size:12px;font-weight:600;border-radius:10px;cursor:pointer;font-family:inherit;transition:.2s}
+.period-filter button.active{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;box-shadow:0 4px 12px rgba(3,105,161,.4)}
+
+.tracker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.pcard{padding:18px;border-radius:20px;position:relative;overflow:hidden;transition:.2s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--glass-brd-strong)}
+.pcard-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pcard-logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pcard-info{flex:1;min-width:0}
+.pcard-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-handle{font-size:11px;color:var(--text-mute);direction:ltr;text-align:right}
+.pcard-menu{color:var(--text-mute);cursor:pointer;padding:4px;transition:.2s}
+.pcard-menu:hover{color:#fff}
+.pcard-value{display:flex;align-items:baseline;gap:8px;margin:10px 0 6px}
+.pcard-num{font-size:30px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.pcard-label{font-size:11px;color:var(--text-mute)}
+.pcard-delta{display:flex;align-items:center;gap:6px;margin-top:4px}
+.pcard-prev{font-size:11px;color:var(--text-mute);margin-top:2px}
+.pcard-bar{height:5px;margin-top:14px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.pcard-bar>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px;color:var(--text-mute)}
+.pcard-add{display:flex;gap:6px;margin-top:12px}
+.pcard-add input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:10px;padding:8px 12px;color:var(--text);font-family:inherit;font-size:13px;direction:ltr;text-align:center}
+.pcard-add input:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.08)}
+.pcard-add button{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;border:none;border-radius:10px;padding:0 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(3,105,161,.3)}
+
+.lg-ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}
+.lg-tt{background:#000;color:#fff}
+.lg-yt{background:#ff0000}
+.lg-x{background:#000}
+.lg-sn{background:#fffc00;color:#000}
+.lg-fb{background:#1877f2}
+.lg-li{background:#0a66c2}
+.lg-th{background:#000}
+
+.add-form{padding:20px;border-radius:20px;margin-bottom:16px}
+.add-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.add-form label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:6px;padding-right:4px}
+.add-form input,.add-form select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:12px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:14px;transition:.2s}
+.add-form input:focus,.add-form select:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.07);box-shadow:0 0 0 4px rgba(56,189,248,.12)}
+.add-form select option{background:#1a0f33;color:#fff}
+
+/* Podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:30px 20px 20px;margin-top:10px}
+.podium-step{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.podium-badge{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;position:relative}
+.podium-crown{position:absolute;top:-22px;font-size:20px;color:var(--gold)}
+.podium-name{font-size:12px;font-weight:600;text-align:center;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.podium-val{font-size:14px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.podium-block{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;background:linear-gradient(180deg,rgba(56,189,248,.4),rgba(3,105,161,.2));border:1px solid var(--glass-brd);border-bottom:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.1)}
+.podium-step.p1 .podium-block{height:120px;background:linear-gradient(180deg,#f5c84d,#d4a037)}
+.podium-step.p2 .podium-block{height:90px;background:linear-gradient(180deg,#c5c5cd,#8a8a92)}
+.podium-step.p3 .podium-block{height:70px;background:linear-gradient(180deg,#cd7f32,#a0622a)}
+
+/* Channel (videos) */
+.ch-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.vtable-wrap{overflow-x:auto;border-radius:16px;max-height:70vh;position:relative}
+.vtable{width:100%;border-collapse:separate;border-spacing:0;min-width:1800px;font-size:12.5px}
+.vtable th{text-align:center;padding:11px 8px;color:#bae6fd;font-size:10.5px;font-weight:700;border-bottom:1px solid var(--glass-brd);background:linear-gradient(180deg,rgba(3,105,161,.25),rgba(3,105,161,.1));position:sticky;top:0;z-index:2;backdrop-filter:blur(10px);white-space:nowrap}
+.vtable th:first-child{text-align:center;color:var(--text-mute)}
+.vtable th.th-title{text-align:right}
+.vtable td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;text-align:center}
+.vtable tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+.vtable tbody tr:hover{background:rgba(255,255,255,.03)}
+.vtable .vtitle{font-weight:600;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtable .vdate{color:var(--text-mute);font-size:11px;direction:ltr}
+.vtable .vnum{font-variant-numeric:tabular-nums;text-align:center}
+.vtable input{background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:8px;padding:6px 10px;color:var(--text);font-family:inherit;font-size:12px;width:100%;direction:ltr;text-align:center}
+.vtable input[type=text]{text-align:right;direction:rtl}
+.vtable .vgrow{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.vtable .vgrow.up{background:rgba(94,230,168,.14);color:var(--ok)}
+.vtable .vgrow.down{background:rgba(255,107,138,.14);color:var(--danger)}
+.btn-del{background:rgba(255,107,138,.12);border:1px solid rgba(255,107,138,.25);color:var(--danger);border-radius:8px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:11px}
+.btn-del:hover{background:rgba(255,107,138,.2)}
+
+/* Bars chart */
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.bars .b{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:12px;align-items:center;font-size:12px}
+.bars .b-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bars .b-track{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.bars .b-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .6s}
+.bars .b-val{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);font-size:13px}
+
+/* Goals */
+.goal{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd);margin-bottom:10px}
+.goal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.goal-h .gname{font-weight:600;display:flex;align-items:center;gap:8px}
+.goal-h .gpct{font-weight:700;color:var(--gold)}
+.goal-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.goal-bar>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s}
+.goal-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--text-mute);margin-top:6px}
+
+/* log */
+.oplog{display:flex;flex-direction:column;gap:8px}
+.op{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--glass-brd)}
+.op-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.op-txt{font-size:13px}
+.op-txt small{display:block;color:var(--text-mute);font-size:11px;margin-top:2px}
+.op-val{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* Settings */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.set-card{padding:20px;border-radius:18px}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--glass-brd)}
+.set-row:last-child{border-bottom:none}
+.set-row label{font-size:13px}
+.set-row small{display:block;color:var(--text-mute);font-size:11px;margin-top:2px}
+.set-row input[type="number"]{width:80px;background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:8px;padding:6px 10px;color:var(--text);font-family:inherit;text-align:center}
+.switch{position:relative;width:42px;height:24px;background:rgba(255,255,255,.1);border-radius:999px;cursor:pointer;transition:.2s}
+.switch.on{background:var(--accent)}
+.switch::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.switch.on::after{right:20px}
+
+/* Responsive */
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:relative;top:0;height:auto}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-main{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .kanban{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="logo.png" alt="منصة عبدالله التقنية">
+      </div>
+      <div class="brand-name">منصة عبدالله</div>
+      <div class="brand-tag">T E C H N O L O G Y</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i><span>لوحة التحكم</span></div>
+      <div class="nav-item primary-nav" data-view="accounts"><i class="fa-solid fa-at"></i><span>الحسابات</span><span class="nav-badge">8</span></div>
+      <div class="nav-item primary-nav" data-view="channel"><img src="podcast-logo.png" alt="" class="nav-logo"><span>متابعة قناتي</span></div>
+      <div class="nav-item" data-view="content"><i class="fa-solid fa-lightbulb"></i><span>تخطيط الأفكار</span></div>
+      <div class="nav-item" data-view="schedule"><i class="fa-regular fa-calendar"></i><span>جدولة المنشورات</span></div>
+      <div class="nav-item" data-view="tasks"><i class="fa-solid fa-list-check"></i><span>المهام</span><span class="nav-badge">12</span></div>
+      <div class="nav-item" data-view="analytics"><i class="fa-solid fa-chart-line"></i><span>التحليلات</span></div>
+      <div class="nav-item" data-view="audience"><i class="fa-solid fa-users"></i><span>الجمهور</span></div>
+      <div class="nav-item" data-view="library"><i class="fa-solid fa-photo-film"></i><span>مكتبة الوسائط</span></div>
+      <div style="height:12px"></div>
+      <div class="nav-item"><i class="fa-solid fa-gear"></i><span>الإعدادات</span></div>
+      <div class="nav-item"><i class="fa-solid fa-circle-question"></i><span>المساعدة</span></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar"><img src="avatar.jpg" alt="عبدالله البحارنة"></div>
+      <div class="user-info">
+        <div class="user-name">عبدالله البحارنة</div>
+        <div class="user-role">صانع محتوى • Pro</div>
+      </div>
+      <i class="fa-solid fa-ellipsis-vertical" style="color:var(--text-mute)"></i>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <div class="topbar glass">
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="ابحث عن منشور، مشروع، مهمة، أو حساب…">
+        <kbd>⌘K</kbd>
+      </div>
+      <button class="icon-btn" title="المواعيد"><i class="fa-regular fa-calendar"></i></button>
+      <button class="icon-btn" title="الرسائل"><i class="fa-regular fa-comment"></i><span class="dot"></span></button>
+      <button class="icon-btn" title="الإشعارات"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn" title="تحديث المنصة" onclick="checkForUpdate()"><i class="fa-solid fa-arrows-rotate"></i></button>
+      <button class="icon-btn" title="قفل المنصة" onclick="lockNow()"><i class="fa-solid fa-lock"></i></button>
+      <button class="primary-btn"><i class="fa-solid fa-plus"></i><span>منشور جديد</span></button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="page-head">
+        <div class="page-title">
+          <div class="breadcrumb"><span>الرئيسية</span><span class="sep">/</span><span>لوحة التحكم</span></div>
+          <h1>مرحباً عبدالله 👋</h1>
+          <div class="subtitle">هذه نظرة سريعة على حساباتك ومحتواك خلال آخر 30 يوماً.</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="head-chip" title="الساعة الآن — صيغة 12 ساعة">
+            <i class="fa-solid fa-clock" style="color:var(--accent)"></i>
+            <span id="liveClock" dir="ltr" lang="en" style="font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.5px">--:--:--</span>
+          </div>
+          <button class="tab-pill">اليوم</button>
+          <button class="tab-pill">أسبوع</button>
+          <button class="tab-pill active">30 يوم</button>
+          <button class="tab-pill">سنة</button>
+        </div>
+      </div>
+
+      <!-- Hadith ribbon: one per day, rotates automatically -->
+      <div class="glass" id="hadithRibbon" style="padding:16px 20px;margin-bottom:18px;display:flex;align-items:flex-start;gap:14px">
+        <div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:linear-gradient(145deg,#1c1c1c,#0a0a0a);border:1px solid var(--glass-brd);display:flex;align-items:center;justify-content:center;color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 4px 10px rgba(0,0,0,.5)"><i class="fa-solid fa-book-quran"></i></div>
+        <div style="flex:1;line-height:1.7">
+          <div id="hadithText" style="font-size:15px;color:var(--text);font-weight:500">
+            <span style="color:var(--gold);font-weight:700">عن —</span>
+            <span style="color:var(--text-dim)"> : </span>
+            <span class="htx">—</span>
+          </div>
+          <div id="hadithSource" style="font-size:12px;color:var(--text-mute);margin-top:4px"><i class="fa-solid fa-link" style="font-size:10px"></i> <a href="https://hadith.inoor.ir/ar" target="_blank" rel="noopener" style="color:var(--text-mute);text-decoration:none">المصدر</a></div>
+        </div>
+        <div title="حكمة اليوم — تتغيّر تلقائياً كل يوم" style="min-width:36px;height:36px;padding:0;background:linear-gradient(145deg,#1a1a1a,#0b0b0b);border:1px solid var(--glass-brd);border-radius:10px;color:var(--text-mute);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700" dir="ltr" lang="en"><span id="hadithDay">—</span></div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi glass k1">
+          <div class="kpi-top">
+            <div><div class="kpi-label">إجمالي المتابعين</div><div class="kpi-value">482٫1K</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-user-plus i-purple"></i></div>
+          </div>
+          <div class="kpi-meta"><span class="chip up"><i class="fa-solid fa-arrow-up"></i>12٫4٪</span><span style="color:var(--text-mute)">+53٬210 هذا الشهر</span></div>
+          <canvas class="kpi-spark" id="spark1"></canvas>
+        </div>
+        <div class="kpi glass k2">
+          <div class="kpi-top">
+            <div><div class="kpi-label">معدل التفاعل</div><div class="kpi-value">7٫8٪</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-heart i-green"></i></div>
+          </div>
+          <div class="kpi-meta"><span class="chip up"><i class="fa-solid fa-arrow-up"></i>2٫1٪</span><span style="color:var(--text-mute)">أعلى من المتوسط</span></div>
+          <canvas class="kpi-spark" id="spark2"></canvas>
+        </div>
+        <div class="kpi glass k3">
+          <div class="kpi-top">
+            <div><div class="kpi-label">المنشورات المجدولة</div><div class="kpi-value">24</div></div>
+            <div class="kpi-icon"><i class="fa-regular fa-paper-plane i-amber"></i></div>
+          </div>
+          <div class="kpi-meta"><span style="color:var(--text-mute)">8 منشورات هذا الأسبوع</span></div>
+          <canvas class="kpi-spark" id="spark3"></canvas>
+        </div>
+        <div class="kpi glass k4">
+          <div class="kpi-top">
+            <div><div class="kpi-label">مجموع المشاهدات</div><div class="kpi-value">1٫2M</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-eye i-gold"></i></div>
+          </div>
+          <div class="kpi-meta"><span class="chip up"><i class="fa-solid fa-arrow-up"></i>34٪</span><span style="color:var(--text-mute)">قفزة كبيرة</span></div>
+          <canvas class="kpi-spark" id="spark4"></canvas>
+        </div>
+      </div>
+
+      <!-- CHART + ACCOUNTS -->
+      <div class="grid-main">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><i class="fa-solid fa-chart-area"></i>نمو الأداء</div>
+              <div class="card-sub">تطور المشاهدات والتفاعل عبر المنصات</div>
+            </div>
+            <div class="card-actions">
+              <button class="tab-pill active">المشاهدات</button>
+              <button class="tab-pill">التفاعل</button>
+              <button class="tab-pill">الوصول</button>
+            </div>
+          </div>
+          <div class="chart-wrap" style="height:280px"><canvas id="mainChart"></canvas></div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><i class="fa-solid fa-signal"></i>أداء الحسابات</div>
+              <div class="card-sub">آخر 7 أيام</div>
+            </div>
+            <button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button>
+          </div>
+          <div class="accounts" id="dashAccounts"></div>
+        </div>
+      </div>
+
+      <!-- UPCOMING + IDEAS -->
+      <div class="grid-main">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><i class="fa-regular fa-paper-plane"></i>المنشورات القادمة</div>
+              <div class="card-sub">مرتبط بقسم «جدولة المنشورات»</div>
+            </div>
+            <button class="tab-pill" onclick="switchView('schedule')"><i class="fa-solid fa-arrow-left-long"></i> فتح الجدول</button>
+          </div>
+          <div class="view-empty" style="padding:40px 20px">
+            <i class="fa-regular fa-calendar-plus ic"></i>
+            <h3>لا توجد منشورات مجدولة</h3>
+            <p>سيظهر هنا ما تضيفه في قسم «جدولة المنشورات».</p>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><i class="fa-solid fa-lightbulb"></i>بنك الأفكار</div>
+              <div class="card-sub">مرتبط بقسم «المهام»</div>
+            </div>
+            <button class="tab-pill" onclick="switchView('tasks')"><i class="fa-solid fa-arrow-left-long"></i> فتح المهام</button>
+          </div>
+          <div class="view-empty" style="padding:40px 20px">
+            <i class="fa-regular fa-lightbulb ic"></i>
+            <h3>لا توجد أفكار بعد</h3>
+            <p>سيظهر هنا ما تضيفه في عمود «الأفكار» داخل قسم المهام.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audience -->
+      <div class="grid-main">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><i class="fa-solid fa-users"></i>تحليل الجمهور</div>
+              <div class="card-sub">أدخل البيانات يدوياً</div>
+            </div>
+            <button class="primary-btn" onclick="toggleAudForm()" style="padding:6px 12px;font-size:12px"><i class="fa-solid fa-plus"></i><span>بيانات</span></button>
+          </div>
+          <div id="audFormCard" style="display:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:10px">
+            <div style="font-size:12px;color:var(--accent);margin-bottom:6px;font-weight:700">إضافة دولة/منطقة</div>
+            <div style="display:grid;grid-template-columns:1fr 100px auto;gap:8px;margin-bottom:10px">
+              <input id="audCountryName" placeholder="اسم الدولة/المنطقة" style="font-size:12px">
+              <input id="audCountryPct" type="number" min="0" max="100" placeholder="النسبة ٪" style="font-size:12px">
+              <button class="primary-btn" onclick="addAudCountry()" style="padding:6px 10px;font-size:12px"><i class="fa-solid fa-check"></i></button>
+            </div>
+            <div style="font-size:12px;color:var(--accent);margin-bottom:6px;font-weight:700">إضافة فئة عمرية</div>
+            <div style="display:grid;grid-template-columns:1fr 100px auto;gap:8px">
+              <input id="audAgeRange" placeholder="مثل: 18-24" style="font-size:12px">
+              <input id="audAgePct" type="number" min="0" max="100" placeholder="النسبة ٪" style="font-size:12px">
+              <button class="primary-btn" onclick="addAudAge()" style="padding:6px 10px;font-size:12px"><i class="fa-solid fa-check"></i></button>
+            </div>
+          </div>
+          <div id="audChartEmpty" style="display:none;padding:40px 20px;text-align:center;color:var(--text-mute);font-size:13px">لا توجد بيانات بعد — اضغط «بيانات» لإضافة أول دولة أو فئة عمرية</div>
+          <div class="chart-wrap" id="audChartWrap" style="height:220px"><canvas id="audienceChart"></canvas></div>
+          <div class="seg-grid" id="audAgeGrid" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE VIEW -->
+    <div class="view" id="view-schedule">
+      <div class="page-head">
+        <div class="page-title">
+          <div class="breadcrumb"><span>المحتوى</span><span class="sep">/</span><span>الجدولة</span></div>
+          <h1>جدولة المنشورات</h1>
+          <div class="subtitle">تقويم ذكي لجميع منصاتك في مكان واحد.</div>
+        </div>
+        <button class="primary-btn"><i class="fa-solid fa-plus"></i><span>منشور مجدول</span></button>
+      </div>
+      <div class="card glass">
+        <div class="view-empty">
+          <i class="fa-regular fa-calendar-plus ic"></i>
+          <h3>لا توجد منشورات مجدولة</h3>
+          <p>ابدأ بإضافة أول منشور لتظهر خطة الأسبوع هنا.</p>
+          <button class="primary-btn"><i class="fa-solid fa-plus"></i><span>إضافة منشور</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS / TASKS VIEW -->
+    <div class="view" id="view-tasks">
+      <div class="page-head">
+        <div class="page-title">
+          <div class="breadcrumb"><span>الإدارة</span><span class="sep">/</span><span>المهام</span></div>
+          <h1>مهامي</h1>
+          <div class="subtitle">تتبّع ما تنجزه يومياً، أسبوعياً، شهرياً وسنوياً.</div>
+        </div>
+        <button class="primary-btn" onclick="document.getElementById('taskTitleInp').focus()"><i class="fa-solid fa-plus"></i><span>مهمة جديدة</span></button>
+      </div>
+
+      <!-- Top stats: 3 KPIs + big ring -->
+      <div class="card glass" style="margin-bottom:14px;padding:22px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr) 200px;gap:20px;align-items:center">
+          <div class="tk-mini"><div class="tk-mini-ic" style="color:var(--accent)"><i class="fa-regular fa-clock"></i></div><div class="tk-mini-val" id="tkRemaining">0</div><div class="tk-mini-lbl">المتبقية</div></div>
+          <div class="tk-mini"><div class="tk-mini-ic" style="color:var(--ok)"><i class="fa-regular fa-circle-check"></i></div><div class="tk-mini-val" id="tkDone" style="color:var(--ok)">0</div><div class="tk-mini-lbl">تمت</div></div>
+          <div class="tk-mini"><div class="tk-mini-ic" style="color:var(--gold)"><i class="fa-solid fa-list-check"></i></div><div class="tk-mini-val" id="tkTotal">0</div><div class="tk-mini-lbl">إجمالي المهام</div></div>
+          <div style="text-align:center">
+            <div class="tk-ring">
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <defs><linearGradient id="tkRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5ee6a8"/><stop offset="100%" stop-color="#2ecc71"/></linearGradient></defs>
+                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12"/>
+                <circle id="tkRingArc" cx="70" cy="70" r="58" fill="none" stroke="url(#tkRingGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="365" stroke-dashoffset="365" transform="rotate(-90 70 70)"/>
+              </svg>
+              <div class="tk-ring-pct"><b id="tkPct">0%</b><span>إنجاز</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Period cards -->
+      <div class="tk-periods">
+        <div class="tk-per"><div class="tk-per-head">اليوم</div><div class="tk-per-row"><span>أضفت</span><b id="tkAddToday" class="tk-per-add">0</b></div><div class="tk-per-row"><span>أتممت</span><b id="tkDoneToday" class="tk-per-done">0</b></div><div class="tk-per-bar"><div id="tkBarToday"></div></div></div>
+        <div class="tk-per"><div class="tk-per-head">أسبوع</div><div class="tk-per-row"><span>أضفت</span><b id="tkAddWeek" class="tk-per-add">0</b></div><div class="tk-per-row"><span>أتممت</span><b id="tkDoneWeek" class="tk-per-done">0</b></div><div class="tk-per-bar"><div id="tkBarWeek"></div></div></div>
+        <div class="tk-per"><div class="tk-per-head">شهر</div><div class="tk-per-row"><span>أضفت</span><b id="tkAddMonth" class="tk-per-add">0</b></div><div class="tk-per-row"><span>أتممت</span><b id="tkDoneMonth" class="tk-per-done">0</b></div><div class="tk-per-bar"><div id="tkBarMonth"></div></div></div>
+        <div class="tk-per"><div class="tk-per-head">سنة</div><div class="tk-per-row"><span>أضفت</span><b id="tkAddYear" class="tk-per-add">0</b></div><div class="tk-per-row"><span>أتممت</span><b id="tkDoneYear" class="tk-per-done">0</b></div><div class="tk-per-bar"><div id="tkBarYear"></div></div></div>
+      </div>
+
+      <!-- Celebration banner -->
+      <div id="tkBanner" class="tk-banner" style="display:none"></div>
+
+      <!-- Add task -->
+      <div class="card glass" style="margin:14px 0">
+        <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-circle-plus"></i>إضافة مهمة</div></div></div>
+        <div class="add-form-grid">
+          <div style="grid-column:span 2"><label>عنوان المهمة</label><input id="taskTitleInp" placeholder="ماذا ستنجز؟"></div>
+          <div><label>اليوم</label><input id="taskDayInp" type="date"></div>
+          <div><label>ملاحظة (اختياري)</label><input id="taskNoteInp" placeholder="تفاصيل"></div>
+        </div>
+        <div style="margin-top:14px"><button class="primary-btn" onclick="addTask()"><i class="fa-solid fa-plus"></i><span>إضافة</span></button></div>
+      </div>
+
+      <!-- Tasks table -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-table-list"></i>جدول المهام</div></div>
+          <div class="tk-pager">
+            <button class="tab-pill" onclick="tkPage(1)"><i class="fa-solid fa-chevron-right"></i> السابق</button>
+            <span id="tkPageLbl" style="color:var(--text-dim);font-size:12px">صفحة 1 من 1</span>
+            <button class="tab-pill" onclick="tkPage(-1)">التالي <i class="fa-solid fa-chevron-left"></i></button>
+          </div>
+        </div>
+        <div class="tk-grid-head">
+          <div class="tk-card tk-head-row">
+            <span>م</span>
+            <div style="text-align:right">المهمة</div>
+            <span>التاريخ</span>
+            <span title="تمت">✅</span>
+            <span title="جزئي">◐</span>
+            <span title="لا">❌</span>
+            <span title="ملاحظة">📝</span>
+            <span></span>
+          </div>
+          <div class="tk-card tk-head-row">
+            <span>م</span>
+            <div style="text-align:right">المهمة</div>
+            <span>التاريخ</span>
+            <span title="تمت">✅</span>
+            <span title="جزئي">◐</span>
+            <span title="لا">❌</span>
+            <span title="ملاحظة">📝</span>
+            <span></span>
+          </div>
+        </div>
+        <div class="tk-grid" id="tkGrid"></div>
+      </div>
+    </div>
+
+    <!-- ========== TRACKER: مؤشر الحسابات ========== -->
+    <div id="trackerContentSource" style="display:none">
+      <div class="page-head">
+        <div class="page-title">
+          <div class="breadcrumb"><span>الرئيسية</span><span class="sep">/</span><span>مؤشر الحسابات</span></div>
+          <h1>مؤشر حساباتي</h1>
+          <div class="subtitle">تتبّع متابعيك عبر جميع المنصات، نموّك، وأهدافك.</div>
+        </div>
+        <div class="period-filter" id="trkPeriod">
+          <button data-p="day">يومي</button>
+          <button data-p="week" class="active">أسبوعي</button>
+          <button data-p="month">شهري</button>
+          <button data-p="year">سنوي</button>
+        </div>
+      </div>
+
+      <!-- Top KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi glass k1">
+          <div class="kpi-top"><div><div class="kpi-label">إجمالي المتابعين</div><div class="kpi-value" id="trkTotal">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-users i-purple"></i></div></div>
+          <div class="kpi-meta"><span class="chip up" id="trkTotalDelta"><i class="fa-solid fa-arrow-up"></i>0%</span><span style="color:var(--text-mute)">هذه الفترة</span></div>
+        </div>
+        <div class="kpi glass k2">
+          <div class="kpi-top"><div><div class="kpi-label">النمو الصافي</div><div class="kpi-value" id="trkNet">+0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-chart-line i-green"></i></div></div>
+          <div class="kpi-meta"><span style="color:var(--text-mute)">متابع جديد صافي</span></div>
+        </div>
+        <div class="kpi glass k3">
+          <div class="kpi-top"><div><div class="kpi-label">أفضل منصة</div><div class="kpi-value" id="trkBest" style="font-size:20px">—</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-trophy i-amber"></i></div></div>
+          <div class="kpi-meta"><span style="color:var(--text-mute)" id="trkBestVal">—</span></div>
+        </div>
+        <div class="kpi glass k4">
+          <div class="kpi-top"><div><div class="kpi-label">المنصات النشطة</div><div class="kpi-value" id="trkCount">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-signal i-gold"></i></div></div>
+          <div class="kpi-meta"><span style="color:var(--text-mute)">حساب موصول</span></div>
+        </div>
+      </div>
+
+      <!-- Add new account -->
+      <div class="card glass add-form">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-circle-plus"></i>إضافة حساب جديد</div>
+            <div class="card-sub">أدخل المنصة واسم الحساب وعدد المتابعين الحالي</div></div>
+        </div>
+        <div class="add-form-grid">
+          <div><label>المنصة</label>
+            <select id="addPlat">
+              <option value="ig">Instagram</option>
+              <option value="tt">TikTok</option>
+              <option value="yt">YouTube</option>
+              <option value="x">X (Twitter)</option>
+              <option value="sn">Snapchat</option>
+              <option value="fb">Facebook</option>
+              <option value="li">LinkedIn</option>
+              <option value="th">Threads</option>
+            </select></div>
+          <div><label>اسم الحساب / المعرّف</label><input id="addHandle" placeholder="@abdullah_tech"></div>
+          <div><label>عدد المتابعين الحالي</label><input id="addCount" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>الهدف (اختياري)</label><input id="addGoal" type="number" inputmode="numeric" placeholder="100000"></div>
+          <div><label>رابط الحساب (اختياري)</label><input id="addUrl" type="url" placeholder="https://..." dir="ltr"></div>
+        </div>
+        <div style="margin-top:14px"><button class="primary-btn" onclick="addAccount()"><i class="fa-solid fa-plus"></i><span>إضافة الحساب</span></button></div>
+      </div>
+
+      <!-- Accounts cards -->
+      <div class="tracker-grid" id="trkGrid"></div>
+
+      <!-- Podium + Chart -->
+      <div class="grid-main">
+        <div class="card glass">
+          <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-award"></i>منصة التتويج</div>
+            <div class="card-sub">الأعلى نموّاً خلال الفترة</div></div></div>
+          <div class="podium" id="trkPodium"></div>
+        </div>
+        <div class="card glass">
+          <div class="card-head"><div><div class="card-title"><i class="fa-solid fa-ranking-star"></i>ترتيب الحسابات</div>
+            <div class="card-sub">حسب عدد المتابعين</div></div></div>
+          <div class="bars" id="trkBars"></div>
+        </div>
+      </div>
+
+      <!-- Goals -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-bullseye"></i>الأهداف</div>
+            <div class="card-sub">تقدّمك نحو هدف كل حساب</div></div>
+        </div>
+        <div id="trkGoals"></div>
+      </div>
+
+      <!-- Operations log -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-regular fa-clock"></i>سجل التحديثات</div>
+            <div class="card-sub">آخر العمليات على الحسابات</div></div>
+          <button class="tab-pill" onclick="clearLog()">تفريغ السجل</button>
+        </div>
+        <div class="oplog scroll" id="trkLog" style="max-height:320px"></div>
+      </div>
+    </div>
+
+    <!-- ========== CHANNEL: متابعة قناتي ========== -->
+    <div class="view" id="view-channel">
+      <div class="page-head">
+        <div class="page-title">
+          <div class="breadcrumb"><span>الرئيسية</span><span class="sep">/</span><span>متابعة قناتي</span></div>
+          <h1 style="display:flex;align-items:center;gap:14px">متابعة قناتي <img src="podcast-logo.png" alt="بودكاست مع عبدالله" style="width:56px;height:56px;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 4px 14px rgba(255,255,255,.25))"></h1>
+          <div class="subtitle">كل فيديو، مشاهداته، تفاعله، ونموّه في مكان واحد.</div>
+        </div>
+      </div>
+
+      <!-- Channel stats -->
+      <div class="ch-stats">
+        <div class="kpi glass k1">
+          <div class="kpi-top"><div><div class="kpi-label">المشتركون</div><div class="kpi-value" id="chSubs">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-user-group i-purple"></i></div></div>
+        </div>
+        <div class="kpi glass k2">
+          <div class="kpi-top"><div><div class="kpi-label">إجمالي المشاهدات</div><div class="kpi-value" id="chViews">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-eye i-green"></i></div></div>
+        </div>
+        <div class="kpi glass k3">
+          <div class="kpi-top"><div><div class="kpi-label">إجمالي الفيديوهات</div><div class="kpi-value" id="chCount">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-video i-amber"></i></div></div>
+        </div>
+        <div class="kpi glass k4">
+          <div class="kpi-top"><div><div class="kpi-label">متوسط المشاهدات</div><div class="kpi-value" id="chAvg">0</div></div>
+            <div class="kpi-icon"><i class="fa-solid fa-chart-column i-gold"></i></div></div>
+        </div>
+        <div class="kpi glass k2">
+          <div class="kpi-top"><div><div class="kpi-label">الحلقات الطويلة</div><div class="kpi-value" id="chLong">0</div></div>
+            <div class="kpi-icon" style="color:#38bdf8"><i class="fa-solid fa-film"></i></div></div>
+        </div>
+        <div class="kpi glass k1">
+          <div class="kpi-top"><div><div class="kpi-label">الشورتس</div><div class="kpi-value" id="chShort">0</div></div>
+            <div class="kpi-icon" style="color:#ffb86b"><i class="fa-solid fa-bolt"></i></div></div>
+        </div>
+      </div>
+
+      <!-- Channel header edit -->
+      <div class="card glass add-form">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-gear"></i>إعدادات القناة</div>
+            <div class="card-sub">تحديث بيانات القناة الأساسية</div></div>
+        </div>
+        <div class="add-form-grid">
+          <div><label>اسم القناة</label><input id="chName" placeholder="قناة عبدالله"></div>
+          <div><label>المشتركون</label><input id="chSubsInp" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>إجمالي المشاهدات</label><input id="chViewsInp" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>هدف المشتركين</label><input id="chGoal" type="number" inputmode="numeric" placeholder="100000"></div>
+        </div>
+        <div style="margin-top:14px"><button class="primary-btn" onclick="saveChannel()"><i class="fa-solid fa-floppy-disk"></i><span>حفظ</span></button></div>
+      </div>
+
+      <!-- Add video -->
+      <div class="card glass add-form">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-circle-plus"></i>إضافة فيديو جديد</div>
+            <div class="card-sub">سجّل بيانات أي فيديو لمتابعة أدائه</div></div>
+        </div>
+        <div class="add-form-grid">
+          <div><label>عنوان الحلقة</label><input id="vTitle" placeholder="عنوان الحلقة"></div>
+          <div><label>النوع</label>
+            <select id="vType">
+              <option value="long">طويل</option>
+              <option value="short">شورت</option>
+            </select>
+          </div>
+          <div><label>الحالة</label>
+            <select id="vStatus">
+              <option value="pub">تم النشر</option>
+              <option value="draft">مسودة</option>
+              <option value="scheduled">مجدول</option>
+            </select>
+          </div>
+          <div><label>مدة الحلقة (دقيقة)</label><input id="vDuration" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div><label>تاريخ النشر</label><input id="vDate" type="date"></div>
+          <div><label>المشاهدات</label><input id="vViews" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>الإعجابات</label><input id="vLikes" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>التعليقات</label><input id="vComments" type="number" inputmode="numeric" placeholder="0"></div>
+          <div><label>وقت المشاهدة (ساعات) <i class="fa-solid fa-circle-info" title="من YouTube Studio" style="color:#38bdf8;font-size:10px"></i></label><input id="vHours" type="number" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div><label>CTR (%) <i class="fa-solid fa-circle-info" title="من YouTube Studio" style="color:#38bdf8;font-size:10px"></i></label><input id="vCtr" type="number" step="0.1" inputmode="decimal" placeholder="0.0"></div>
+          <div><label>دقائق / مشاهدة <i class="fa-solid fa-circle-info" title="متوسط مدة المشاهدة من YouTube Studio" style="color:#38bdf8;font-size:10px"></i></label><input id="vMpv" type="number" step="0.1" inputmode="decimal" placeholder="0.0"></div>
+          <div><label>نسبة الاحتفاظ (%) <i class="fa-solid fa-circle-info" title="Audience Retention من YouTube Studio" style="color:#38bdf8;font-size:10px"></i></label><input id="vRet" type="number" step="0.1" inputmode="decimal" placeholder="0.0"></div>
+        </div>
+        <div style="margin-top:14px"><button class="primary-btn" onclick="addVideo()"><i class="fa-solid fa-plus"></i><span>إضافة الحلقة</span></button></div>
+      </div>
+
+      <!-- Videos table -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-table-list"></i>جميع الفيديوهات</div>
+            <div class="card-sub">قابل للتعديل مباشرة — انقر على أي خانة</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="tab-pill active" onclick="sortVideos('date')">حسب التاريخ</button>
+            <button class="tab-pill" onclick="sortVideos('views')">حسب المشاهدات</button>
+            <button class="tab-pill" onclick="sortVideos('likes')">حسب التفاعل</button>
+            <button class="tab-pill" onclick="exportCSV()" style="background:rgba(94,230,168,.18);color:#5ee6a8"><i class="fa-solid fa-file-arrow-down"></i> تصدير CSV</button>
+            <button class="tab-pill" onclick="document.getElementById('csvFile').click()" style="background:rgba(230,200,122,.18);color:#e6c87a"><i class="fa-solid fa-file-arrow-up"></i> استيراد CSV</button>
+            <input type="file" id="csvFile" accept=".csv,text/csv" style="display:none" onchange="importCSV(event)">
+            <button class="tab-pill" onclick="resetVideos()" style="background:rgba(56,189,248,.18);color:#bae6fd"><i class="fa-solid fa-rotate"></i> تحديث من الملف</button>
+          </div>
+        </div>
+        <div class="vtable-wrap">
+          <table class="vtable">
+            <thead><tr>
+              <th>#</th>
+              <th class="th-title">عنوان الحلقة</th>
+              <th>النوع</th>
+              <th>الحالة</th>
+              <th>مدة الحلقة<br><small>(دقيقة)</small></th>
+              <th>تاريخ النشر</th>
+              <th>المشاهدات</th>
+              <th>الإعجابات</th>
+              <th>التعليقات</th>
+              <th>وقت المشاهدة<br><small>(ساعات)</small></th>
+              <th>CTR (%)</th>
+              <th>دقائق<br>/ مشاهدة</th>
+              <th>نسبة<br>الاحتفاظ (%)</th>
+              <th title="محسوب تلقائياً من تاريخ النشر">المدة<br><small>(يوم) ⚙</small></th>
+              <th title="محسوب تلقائياً: مشاهدات ÷ أيام">متوسط<br>يومي ⚙</th>
+              <th title="محسوب تلقائياً: (إعجابات+تعليقات) ÷ مشاهدات">نسبة<br>التفاعل (%) ⚙</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="vTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top videos bars -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-chart-bar"></i>أفضل 5 فيديوهات</div>
+            <div class="card-sub">حسب المشاهدات</div></div>
+        </div>
+        <div class="bars" id="vBars"></div>
+      </div>
+
+      <!-- Channel goal -->
+      <div class="card glass">
+        <div class="card-head">
+          <div><div class="card-title"><i class="fa-solid fa-bullseye"></i>الهدف القادم</div></div>
+        </div>
+        <div class="goal" id="chGoalBox"></div>
+      </div>
+    </div>
+
+    <!-- OTHER VIEWS placeholder (reveal via nav) -->
+    <div class="view" id="view-accounts">
+      <div class="page-head"><div class="page-title"><div class="breadcrumb"><span>الحسابات</span></div><h1>إدارة الحسابات</h1><div class="subtitle">حساباتك ومؤشراتها في مكان واحد.</div></div><button id="accPageBtn" class="primary-btn" onclick="accPageBtnClick()"><i class="fa-solid fa-plus"></i><span id="accPageBtnLabel">إضافة حساب</span></button></div>
+
+      <div class="acc-tabs">
+        <button class="acc-tab active" data-tab="my" onclick="switchAccTab('my')"><i class="fa-solid fa-at"></i>حساباتي</button>
+        <button class="acc-tab" data-tab="metrics" onclick="switchAccTab('metrics')"><i class="fa-solid fa-chart-pie"></i>مؤشر الحسابات</button>
+      </div>
+
+      <div id="tabPanelMy" class="acc-panel">
+        <!-- Add account form for the حساباتي tab -->
+        <div class="card glass add-form" id="myAddForm" style="margin-bottom:18px">
+          <div class="card-head">
+            <div><div class="card-title"><i class="fa-solid fa-circle-plus"></i>إضافة حساب جديد</div>
+              <div class="card-sub">اختر المنصة وأدخل بيانات الحساب</div></div>
+            <button class="tab-pill" onclick="document.getElementById('myAddBody').style.display=document.getElementById('myAddBody').style.display==='none'?'block':'none'"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <div id="myAddBody">
+            <div class="add-form-grid">
+              <div><label>المنصة</label>
+                <select id="myAddPlat">
+                  <option value="ig">Instagram</option>
+                  <option value="tt">TikTok</option>
+                  <option value="yt">YouTube</option>
+                  <option value="x">X (Twitter)</option>
+                  <option value="sn">Snapchat</option>
+                  <option value="fb">Facebook</option>
+                  <option value="li">LinkedIn</option>
+                  <option value="th">Threads</option>
+                </select></div>
+              <div><label>اسم الحساب / المعرّف</label><input id="myAddHandle" placeholder="@abdullah_tech"></div>
+              <div><label>عدد المتابعين الحالي</label><input id="myAddCount" type="number" inputmode="numeric" placeholder="0"></div>
+              <div><label>الهدف (اختياري)</label><input id="myAddGoal" type="number" inputmode="numeric" placeholder="100000"></div>
+              <div><label>رابط الحساب (اختياري)</label><input id="myAddUrl" type="url" placeholder="https://..." dir="ltr"></div>
+            </div>
+            <div style="margin-top:14px"><button class="primary-btn" onclick="addAccountFromMy()"><i class="fa-solid fa-plus"></i><span>حفظ الحساب</span></button></div>
+          </div>
+        </div>
+        <h3 style="font-size:13px;color:var(--text-dim);margin:0 0 10px;font-weight:600"><i class="fa-solid fa-layer-group" style="color:var(--accent);margin-left:6px"></i>ملخّص حسب المنصة</h3>
+        <div class="kpi-grid" id="platformSummary" style="margin-bottom:20px"></div>
+        <h3 style="font-size:13px;color:var(--text-dim);margin:0 0 10px;font-weight:600"><i class="fa-solid fa-at" style="color:var(--accent);margin-left:6px"></i>كل الحسابات على حدة</h3>
+        <div class="kpi-grid" id="accountsGrid"></div>
+      </div>
+
+      <div id="tabPanelMetrics" class="acc-panel" style="display:none"></div>
+    </div>
+
+    <div class="view" id="view-analytics">
+      <div class="page-head"><div class="page-title"><div class="breadcrumb"><span>التحليلات</span></div><h1>التحليلات التفصيلية</h1><div class="subtitle">قرارات مبنية على البيانات.</div></div><button class="primary-btn"><i class="fa-solid fa-plus"></i><span>تقرير جديد</span></button></div>
+      <div class="card glass"><div class="card-head"><div class="card-title"><i class="fa-solid fa-chart-column"></i>أداء المحتوى حسب النوع</div></div><div class="chart-wrap" style="height:320px"><canvas id="typeChart"></canvas></div></div>
+    </div>
+
+    <div class="view" id="view-audience">
+      <div class="page-head"><div class="page-title"><div class="breadcrumb"><span>الجمهور</span></div><h1>تحليل الجمهور</h1><div class="subtitle">اعرف جمهورك عن قرب.</div></div><button class="primary-btn" onclick="toggleSegForm()"><i class="fa-solid fa-plus"></i><span>شريحة جمهور</span></button></div>
+      <div class="card glass" id="segFormCard" style="display:none;margin-bottom:16px">
+        <div class="card-head"><div class="card-title"><i class="fa-solid fa-user-group"></i>إضافة شريحة جمهور</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;padding:12px">
+          <input id="segName" placeholder="اسم الشريحة (مثل: الشباب التقني)">
+          <input id="segAge" placeholder="الفئة العمرية (18-35)">
+          <input id="segRegion" placeholder="المنطقة / الدولة">
+          <input id="segInterest" placeholder="الاهتمامات">
+          <button class="primary-btn" onclick="addSegment()"><i class="fa-solid fa-check"></i><span>حفظ</span></button>
+        </div>
+      </div>
+      <div id="segList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:16px"></div>
+      <div class="grid-main">
+        <div class="card glass"><div class="card-head"><div class="card-title"><i class="fa-solid fa-location-dot"></i>التوزيع الجغرافي</div></div><div class="chart-wrap" style="height:280px"><canvas id="geoChart"></canvas></div></div>
+        <div class="card glass"><div class="card-head"><div class="card-title"><i class="fa-regular fa-clock"></i>أفضل أوقات النشر</div></div><div class="chart-wrap" style="height:280px"><canvas id="timeChart"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-content">
+      <div class="page-head"><div class="page-title"><div class="breadcrumb"><span>المحتوى</span></div><h1>تخطيط الأفكار</h1><div class="subtitle">من الفكرة إلى السكربت.</div></div><button class="primary-btn"><i class="fa-solid fa-plus"></i><span>فكرة جديدة</span></button></div>
+      <div class="card glass">
+        <div class="view-empty">
+          <i class="fa-regular fa-lightbulb ic"></i>
+          <h3>لا توجد أفكار بعد</h3>
+          <p>ابدأ بإضافة فكرتك الأولى لبناء مكتبة أفكارك.</p>
+          <button class="primary-btn"><i class="fa-solid fa-plus"></i><span>إضافة فكرة</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-library">
+      <div class="page-head"><div class="page-title"><div class="breadcrumb"><span>المكتبة</span></div><h1>مكتبة الوسائط</h1><div class="subtitle">كل أصولك البصرية والصوتية.</div></div><button class="primary-btn"><i class="fa-solid fa-cloud-arrow-up"></i><span>رفع ملف</span></button></div>
+      <div class="kpi-grid">
+        <div class="kpi glass k1"><div class="kpi-top"><div><div class="kpi-label">فيديوهات</div><div class="kpi-value">248</div></div><div class="kpi-icon"><i class="fa-solid fa-video i-purple"></i></div></div></div>
+        <div class="kpi glass k2"><div class="kpi-top"><div><div class="kpi-label">صور</div><div class="kpi-value">1٬420</div></div><div class="kpi-icon"><i class="fa-solid fa-image i-green"></i></div></div></div>
+        <div class="kpi glass k3"><div class="kpi-top"><div><div class="kpi-label">ملفات صوت</div><div class="kpi-value">86</div></div><div class="kpi-icon"><i class="fa-solid fa-music i-amber"></i></div></div></div>
+        <div class="kpi glass k4"><div class="kpi-top"><div><div class="kpi-label">قوالب</div><div class="kpi-value">52</div></div><div class="kpi-icon"><i class="fa-solid fa-palette i-gold"></i></div></div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// NAV switching
+document.querySelectorAll('.nav-item[data-view]').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    item.classList.add('active');
+    const b=item.querySelector('.nav-badge');if(b)b.remove();
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    const target=document.getElementById('view-'+item.dataset.view);
+    if(target)target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// Chart defaults
+try{if(typeof Chart!=='undefined'){
+Chart.defaults.font.family="'Thmanyah Serif Text','IBM Plex Sans Arabic',sans-serif";
+Chart.defaults.color='#a79ec4';
+Chart.defaults.borderColor='rgba(255,255,255,.06)';
+}}catch(e){console.warn('Chart defaults skipped',e);}
+try{if(typeof Chart==='undefined')throw new Error('no Chart');
+
+// Main chart
+const mainCtx=document.getElementById('mainChart').getContext('2d');
+const grd=mainCtx.createLinearGradient(0,0,0,280);
+grd.addColorStop(0,'rgba(56,189,248,.45)');
+grd.addColorStop(1,'rgba(56,189,248,0)');
+const grd2=mainCtx.createLinearGradient(0,0,0,280);
+grd2.addColorStop(0,'rgba(230,200,122,.3)');
+grd2.addColorStop(1,'rgba(230,200,122,0)');
+new Chart(mainCtx,{
+  type:'line',
+  data:{
+    labels:['1','5','10','15','20','25','30'],
+    datasets:[
+      {label:'المشاهدات',data:[42,58,52,78,92,88,124],borderColor:'#38bdf8',backgroundColor:grd,fill:true,tension:.4,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointBackgroundColor:'#38bdf8'},
+      {label:'التفاعل',data:[28,34,42,38,52,65,72],borderColor:'#e6c87a',backgroundColor:grd2,fill:true,tension:.4,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointBackgroundColor:'#e6c87a'}
+    ]
+  },
+  options:{
+    maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,padding:16}},tooltip:{backgroundColor:'rgba(20,10,40,.95)',borderColor:'rgba(56,189,248,.3)',borderWidth:1,padding:12,titleFont:{size:12},bodyFont:{size:12},cornerRadius:10}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:11}}},
+      y:{grid:{color:'rgba(255,255,255,.04)',drawBorder:false},ticks:{font:{size:11},callback:v=>v+'K'}}
+    }
+  }
+});
+
+// Sparklines
+function spark(id,data,color){
+  const ctx=document.getElementById(id).getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,50);
+  g.addColorStop(0,color+'55');g.addColorStop(1,color+'00');
+  new Chart(ctx,{type:'line',data:{labels:data.map(()=>''),datasets:[{data,borderColor:color,backgroundColor:g,fill:true,tension:.4,borderWidth:1.5,pointRadius:0}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+}
+spark('spark1',[20,32,28,45,42,58,60,72,80],'#38bdf8');
+spark('spark2',[15,22,28,24,35,42,38,48,52],'#5ee6a8');
+spark('spark3',[10,12,15,13,18,20,22,19,24],'#ffb86b');
+spark('spark4',[25,38,42,55,60,72,85,98,124],'#e6c87a');
+
+// Audience doughnut
+let _audChart=null;
+function renderAudience(){
+  const countries=(function(){try{return JSON.parse(localStorage.getItem('atyaf_aud_countries')||'[]');}catch(e){return [];}})();
+  const ages=(function(){try{return JSON.parse(localStorage.getItem('atyaf_aud_ages')||'[]');}catch(e){return [];}})();
+  const cEl=document.getElementById('audienceChart');const wrap=document.getElementById('audChartWrap');const empty=document.getElementById('audChartEmpty');const grid=document.getElementById('audAgeGrid');
+  if(!cEl||!wrap||!empty||!grid)return;
+  if(!countries.length&&!ages.length){wrap.style.display='none';empty.style.display='';grid.innerHTML='';if(_audChart){_audChart.destroy();_audChart=null;}return;}
+  if(countries.length){wrap.style.display='';empty.style.display='none';const palette=['#38bdf8','#e6c87a','#5ee6a8','#ffb86b','#0369a1','#c084fc','#f472b6','#fb7185'];if(_audChart){_audChart.destroy();}
+    _audChart=new Chart(cEl,{type:'doughnut',data:{labels:countries.map(c=>c.name),datasets:[{data:countries.map(c=>c.pct),backgroundColor:countries.map((_,i)=>palette[i%palette.length]),borderWidth:0,spacing:3}]},options:{cutout:'68%',maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,padding:12,font:{size:11}}},tooltip:{backgroundColor:'rgba(20,10,40,.95)'}}}});
+  }else{wrap.style.display='none';empty.style.display='';if(_audChart){_audChart.destroy();_audChart=null;}}
+  grid.innerHTML=ages.map(a=>`<div class="seg"><div class="seg-label">${a.range} <span onclick="delAudAge('${a.range}')" style="cursor:pointer;color:#f87171;float:left">×</span></div><div class="seg-num">${a.pct}٪</div><div class="seg-bar"><div style="width:${a.pct}%"></div></div></div>`).join('');
+}
+function toggleAudForm(){const c=document.getElementById('audFormCard');if(!c)return;c.style.display=c.style.display==='none'?'':'none';}
+function addAudCountry(){const g=i=>document.getElementById(i);const n=(g('audCountryName')||{}).value||'';const p=parseFloat((g('audCountryPct')||{}).value||'0');if(!n.trim()||!p)return;const arr=(function(){try{return JSON.parse(localStorage.getItem('atyaf_aud_countries')||'[]');}catch(e){return [];}})();arr.push({name:n.trim(),pct:p});localStorage.setItem('atyaf_aud_countries',JSON.stringify(arr));g('audCountryName').value='';g('audCountryPct').value='';renderAudience();}
+function addAudAge(){const g=i=>document.getElementById(i);const r=(g('audAgeRange')||{}).value||'';const p=parseFloat((g('audAgePct')||{}).value||'0');if(!r.trim()||!p)return;const arr=(function(){try{return JSON.parse(localStorage.getItem('atyaf_aud_ages')||'[]');}catch(e){return [];}})();arr.push({range:r.trim(),pct:p});localStorage.setItem('atyaf_aud_ages',JSON.stringify(arr));g('audAgeRange').value='';g('audAgePct').value='';renderAudience();}
+function delAudAge(range){let arr=(function(){try{return JSON.parse(localStorage.getItem('atyaf_aud_ages')||'[]');}catch(e){return [];}})();arr=arr.filter(a=>a.range!==range);localStorage.setItem('atyaf_aud_ages',JSON.stringify(arr));renderAudience();}
+renderAudience();
+
+// Calendar grid
+try{
+const calGrid=document.getElementById('calGrid');
+if(calGrid){
+const todayNum=18;
+const posts={};
+for(let i=0;i<35;i++){
+  const day=i-2;
+  const cell=document.createElement('div');
+  cell.className='cal-cell'+(day<1||day>31?' other':'')+(day===todayNum?' today':'');
+  const n=document.createElement('div');n.className='cal-num';n.textContent=day<1?30+day:day>31?day-31:day;cell.appendChild(n);
+  if(posts[day]){posts[day].forEach(p=>{const c=document.createElement('div');c.className='cal-chip cc-'+p.plat;c.textContent=p.t;cell.appendChild(c)});}
+  calGrid.appendChild(cell);
+}
+}
+}catch(e){console.warn('calendar init skipped',e);}
+
+// Analytics bar chart
+if(document.getElementById('typeChart')){
+new Chart(document.getElementById('typeChart'),{
+  type:'bar',
+  data:{labels:['ريلز','فيديو طويل','كاروسيل','صور','ثريدات','قصص'],datasets:[{label:'متوسط المشاهدات (ألف)',data:[120,85,62,34,48,22],backgroundColor:['#38bdf8','#0369a1','#e6c87a','#ffb86b','#5ee6a8','#ff6b8a'],borderRadius:10,borderSkipped:false}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{callback:v=>v+'K'}}}}
+});
+}
+// Geo
+if(document.getElementById('geoChart')){
+new Chart(document.getElementById('geoChart'),{type:'bar',data:{labels:['الرياض','جدة','الدمام','دبي','القاهرة','الكويت','المنامة'],datasets:[{data:[45,32,18,22,28,14,9],backgroundColor:'#38bdf8',borderRadius:8}]},options:{maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'}},y:{grid:{display:false}}}}});
+}
+// Time heatmap replaced with line
+if(document.getElementById('timeChart')){
+const tCtx=document.getElementById('timeChart').getContext('2d');
+const tg=tCtx.createLinearGradient(0,0,0,280);tg.addColorStop(0,'rgba(56,189,248,.4)');tg.addColorStop(1,'rgba(56,189,248,0)');
+new Chart(tCtx,{type:'line',data:{labels:['6ص','9ص','12ظ','3م','6م','9م','12ل'],datasets:[{label:'التفاعل',data:[12,28,42,38,65,88,54],borderColor:'#38bdf8',backgroundColor:tg,fill:true,tension:.4,borderWidth:2.5,pointBackgroundColor:'#e6c87a',pointRadius:4,pointHoverRadius:6}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(255,255,255,.04)'}}}}});
+}
+
+}catch(e){console.warn('charts init skipped',e);}
+// ============ TRACKER + CHANNEL logic ============
+const PLAT = {
+  ig:{name:'Instagram',icon:'fa-brands fa-instagram',cls:'lg-ig'},
+  tt:{name:'TikTok',icon:'fa-brands fa-tiktok',cls:'lg-tt'},
+  yt:{name:'YouTube',icon:'fa-brands fa-youtube',cls:'lg-yt'},
+  x:{name:'X (Twitter)',icon:'fa-brands fa-x-twitter',cls:'lg-x'},
+  sn:{name:'Snapchat',icon:'fa-brands fa-snapchat',cls:'lg-sn'},
+  fb:{name:'Facebook',icon:'fa-brands fa-facebook-f',cls:'lg-fb'},
+  li:{name:'LinkedIn',icon:'fa-brands fa-linkedin-in',cls:'lg-li'},
+  th:{name:'Threads',icon:'fa-brands fa-threads',cls:'lg-th'}
+};
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// بيانات الحسابات الفعلية من ملف followers-2026-12-18.csv
+const DEFAULT_ACCOUNTS=[
+  {id:1,plat:'ig',handle:'abdullah.alba1',url:'https://instagram.com/abdullah.alba1',count:2514,prev:2498,goal:10000,history:[2498,2510,2511,2496,2498,2496,2497,2494,2493,2495,2494,2495,2494,2493,2499,2505,2514,2513,2514]},
+  {id:2,plat:'ig',handle:'ambdesign1420',url:'https://instagram.com/ambdesign1420',count:484,prev:463,goal:1000,history:[462,463,464,465,466,467,466,472,485,484]},
+  {id:3,plat:'sn',handle:'abdullah.alba1',url:'https://snapchat.com/add/abdullah.alba1',count:5088,prev:5077,goal:6000,history:[5077,5076,5077,5082,5085,5087,5089,5085,5083,5081,5087,5088]},
+  {id:4,plat:'tt',handle:'ambdesign1420',url:'https://tiktok.com/@ambdesign1420',count:160,prev:160,goal:1000,history:[159,160,161,160]},
+  {id:5,plat:'tt',handle:'ambdesign1420_husaini',url:'https://tiktok.com/@ambdesign1420_husaini',count:690,prev:664,goal:1000,history:[660,664,665,664,665,667,672,675,679,687,689,690]},
+  {id:6,plat:'yt',handle:'PodcastWitAbdullah',url:'https://youtube.com/@PodcastWitAbdullah',count:56,prev:0,goal:1000,history:[0,54,55,56]}
+];
+const PLAT_URL={ig:h=>`https://instagram.com/${h}`,tt:h=>`https://tiktok.com/@${h}`,yt:h=>`https://youtube.com/@${h}`,sn:h=>`https://snapchat.com/add/${h}`,tw:h=>`https://x.com/${h}`,fb:h=>`https://facebook.com/${h}`,li:h=>`https://linkedin.com/in/${h}`,th:h=>`https://threads.net/@${h}`};
+const accURL=a=>a.url||(PLAT_URL[a.plat]?PLAT_URL[a.plat](a.handle):'#');
+// بيانات الحلقات الفعلية من ملف podcast-views.csv (27 حلقة)
+const DEFAULT_VIDEOS=[
+  {id:1,title:'معنى الإرادة',date:'2026-02-08',views:75,likes:7,comments:4,duration:4.39,hours:1.2,ctr:0,period:25,share:4,dailyAvg:3,engagement:14.7,minPerView:1,retention:21.9,growth:1.4,type:'long',status:'pub'},
+  {id:2,title:'حقق حلمك',date:'2026-03-05',views:38,likes:6,comments:1,duration:4.19,hours:1.4,ctr:0,period:7,share:2,dailyAvg:5.4,engagement:18.4,minPerView:2.2,retention:52.8,growth:2.7,type:'long',status:'pub'},
+  {id:3,title:'مفتاح اللحظة',date:'2026-03-12',views:24,likes:3,comments:1,duration:12.50,hours:0.5,ctr:0,period:7,share:1.3,dailyAvg:3.4,engagement:16.7,minPerView:1.3,retention:10,growth:null,type:'long',status:'pub'},
+  {id:4,title:'القنبلة الموقوتة',date:'2026-03-19',views:23,likes:1,comments:0,duration:17.47,hours:0.2,ctr:0,period:7,share:1.2,dailyAvg:3.3,engagement:4.3,minPerView:0.5,retention:3,growth:4.5,type:'long',status:'pub'},
+  {id:5,title:'الفضاء المظلم',date:'2026-03-26',views:32,likes:3,comments:0,duration:13.11,hours:0.8,ctr:0,period:10,share:1.7,dailyAvg:3.2,engagement:9.4,minPerView:1.5,retention:11.4,growth:3.2,type:'long',status:'pub'},
+  {id:6,title:'الرحلة',date:'2026-04-05',views:31,likes:3,comments:0,duration:7.56,hours:0.5,ctr:0,period:7,share:1.7,dailyAvg:4.4,engagement:9.7,minPerView:1,retention:12.8,growth:null,type:'long',status:'pub'},
+  {id:7,title:'منتصف الطريق',date:'2026-04-12',views:37,likes:3,comments:0,duration:9.23,hours:0.9,ctr:0,period:14,share:2,dailyAvg:2.6,engagement:8.1,minPerView:1.5,retention:15.8,growth:null,type:'long',status:'pub'},
+  {id:8,title:'اللحظة الأخيرة',date:'2026-04-26',views:84,likes:2,comments:0,duration:42.27,hours:1.7,ctr:0,period:14,share:4.5,dailyAvg:6,engagement:2.4,minPerView:1.2,retention:2.9,growth:12,type:'long',status:'pub'},
+  {id:9,title:'القفزة الكبرى',date:'2026-05-10',views:93,likes:2,comments:0,duration:8.21,hours:1.8,ctr:0,period:14,share:5,dailyAvg:6.6,engagement:2.2,minPerView:1.2,retention:14.1,growth:3.3,type:'long',status:'pub'},
+  {id:10,title:'بوصلة الشغف',date:'2026-05-24',views:71,likes:3,comments:0,duration:20.45,hours:2.5,ctr:0.8,period:14,share:3.8,dailyAvg:5.1,engagement:4.2,minPerView:2.1,retention:10.3,growth:2.9,type:'long',status:'pub'},
+  {id:11,title:'شيفرة النجاح',date:'2026-06-07',views:76,likes:3,comments:0,duration:10.49,hours:1.5,ctr:3.1,period:28,share:4.1,dailyAvg:2.7,engagement:3.9,minPerView:1.2,retention:11.3,growth:4.1,type:'long',status:'pub'},
+  {id:12,title:'أبعد من الأفق',date:'2026-07-05',views:18,likes:0,comments:0,duration:32.10,hours:1.23,ctr:2.0,period:166,share:1,dailyAvg:0.1,engagement:0,minPerView:4.1,retention:12.8,growth:20,type:'long',status:'pub'},
+  {id:13,title:'صناعة الأثر',date:'',views:57,likes:3,comments:1,duration:12.23,hours:1.58,ctr:0,period:null,share:3.1,dailyAvg:null,engagement:7,minPerView:1.7,retention:13.6,growth:null,type:'long',status:'pub'},
+  {id:14,title:'ساعة الصفر',date:'2026-08-02',views:269,likes:5,comments:0,duration:8.56,hours:1.9,ctr:1.2,period:7,share:14.4,dailyAvg:38.4,engagement:1.9,minPerView:0.4,retention:5,growth:0.4,type:'long',status:'pub'},
+  {id:15,title:'فلسفة الإنجاز',date:'2026-08-09',views:180,likes:5,comments:1,duration:13.37,hours:2.30,ctr:1.4,period:14,share:9.7,dailyAvg:12.9,engagement:3.3,minPerView:0.8,retention:5.7,growth:1.1,type:'long',status:'pub'},
+  {id:16,title:'روح المبادرة',date:'2026-08-23',views:25,likes:3,comments:0,duration:11.55,hours:2.11,ctr:7.7,period:14,share:1.3,dailyAvg:1.8,engagement:12,minPerView:5.1,retention:43.8,growth:8.7,type:'long',status:'pub'},
+  {id:17,title:'كسر الحواجز',date:'2026-09-06',views:188,likes:3,comments:0,duration:17.44,hours:4.44,ctr:1.7,period:14,share:10.1,dailyAvg:13.4,engagement:1.6,minPerView:1.4,retention:8.1,growth:23.7,type:'long',status:'pub'},
+  {id:18,title:'معادلة المستحيل',date:'2026-09-20',views:28,likes:3,comments:0,duration:16.31,hours:5.13,ctr:4.9,period:14,share:1.5,dailyAvg:2,engagement:10.7,minPerView:11,retention:67.4,growth:27.3,type:'long',status:'pub'},
+  {id:19,title:'هندسة العقل',date:'2026-10-04',views:48,likes:0,comments:0,duration:24.53,hours:4.1,ctr:3.3,period:14,share:2.6,dailyAvg:3.4,engagement:0,minPerView:5.1,retention:20.9,growth:140,type:'long',status:'pub'},
+  {id:20,title:'استثمار العمر',date:'2026-10-18',views:287,likes:2,comments:0,duration:27.05,hours:7.46,ctr:1.8,period:14,share:15.4,dailyAvg:20.5,engagement:0.7,minPerView:1.6,retention:5.8,growth:29.9,type:'long',status:'pub'},
+  {id:21,title:'أثر لا ينطفئ',date:'2026-11-01',views:24,likes:1,comments:1,duration:24.59,hours:3.26,ctr:4.9,period:0,share:1.3,dailyAvg:null,engagement:8.3,minPerView:8.2,retention:33.1,growth:100,type:'long',status:'pub'},
+  {id:22,title:'توقف عن الكذب على نفسك',date:'2026-08-28',views:36,likes:1,comments:0,duration:2.12,hours:0.5,ctr:0,period:75,share:1.9,dailyAvg:0.5,engagement:2.8,minPerView:0.8,retention:39.3,growth:null,type:'short',status:'pub'},
+  {id:23,title:'ابدأ الآن فالنقطة تنتظرك',date:'2026-11-11',views:9,likes:1,comments:0,duration:2.11,hours:0.1,ctr:0,period:4,share:0.5,dailyAvg:2.3,engagement:11.1,minPerView:0.7,retention:31.6,growth:null,type:'short',status:'pub'},
+  {id:24,title:'أيقونة التغيير',date:'2026-11-15',views:10,likes:1,comments:1,duration:33.30,hours:1.01,ctr:1.6,period:14,share:0.5,dailyAvg:0.7,engagement:20,minPerView:6.1,retention:18.2,growth:25,type:'long',status:'pub'},
+  {id:25,title:'منطقة الإبداع',date:'2026-11-29',views:31,likes:2,comments:0,duration:49,hours:12.04,ctr:0.6,period:0,share:1.7,dailyAvg:null,engagement:6.5,minPerView:23.3,retention:47.6,growth:6.9,type:'long',status:'pub'},
+  {id:26,title:'الأستمرار يهزم العزيمة',date:'2026-11-23',views:69,likes:0,comments:0,duration:3.00,hours:0.2,ctr:0,period:20,share:3.7,dailyAvg:3.5,engagement:0,minPerView:0.2,retention:5.8,growth:3,type:'short',status:'pub'},
+  {id:27,title:'تحدي الذات',date:'2026-12-13',views:2,likes:0,comments:0,duration:19.31,hours:0,ctr:0,period:5,share:0.1,dailyAvg:0.4,engagement:0,minPerView:null,retention:null,growth:null,type:'long',status:'pub'}
+];
+// سجل التحديثات الفعلي من ملف followers-2026-12-18.csv
+const DEFAULT_LOG=[
+  {plat:'ig',handle:'abdullah.alba1',delta:1,date:'2026-11-26 08:19'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-15,date:'2026-11-29 20:48'},
+  {plat:'ig',handle:'abdullah.alba1',delta:2,date:'2026-11-30 03:54'},
+  {plat:'ig',handle:'ambdesign1420',delta:1,date:'2026-11-30 03:54'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-2,date:'2026-12-01 07:46'},
+  {plat:'ig',handle:'ambdesign1420',delta:1,date:'2026-12-01 07:46'},
+  {plat:'ig',handle:'ambdesign1420',delta:1,date:'2026-12-01 08:30'},
+  {plat:'ig',handle:'abdullah.alba1',delta:1,date:'2026-12-02 08:00'},
+  {plat:'ig',handle:'ambdesign1420',delta:1,date:'2026-12-02 08:00'},
+  {plat:'sn',handle:'abdullah.alba1',delta:5,date:'2026-12-02 08:00'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-3,date:'2026-12-02 21:23'},
+  {plat:'sn',handle:'abdullah.alba1',delta:3,date:'2026-12-02 21:22'},
+  {plat:'sn',handle:'abdullah.alba1',delta:2,date:'2026-12-03 21:35'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-1,date:'2026-12-04 09:25'},
+  {plat:'ig',handle:'ambdesign1420',delta:1,date:'2026-12-04 21:39'},
+  {plat:'sn',handle:'abdullah.alba1',delta:2,date:'2026-12-04 21:17'},
+  {plat:'ig',handle:'abdullah.alba1',delta:2,date:'2026-12-05 16:52'},
+  {plat:'tt',handle:'ambdesign1420',delta:1,date:'2026-12-06 00:01'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-1,date:'2026-12-06 16:47'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:1,date:'2026-12-07 07:27'},
+  {plat:'ig',handle:'abdullah.alba1',delta:1,date:'2026-12-07 21:10'},
+  {plat:'ig',handle:'ambdesign1420',delta:-1,date:'2026-12-07 21:10'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:2,date:'2026-12-07 21:10'},
+  {plat:'sn',handle:'abdullah.alba1',delta:-4,date:'2026-12-07 21:10'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-1,date:'2026-12-09 19:11'},
+  {plat:'sn',handle:'abdullah.alba1',delta:-2,date:'2026-12-09 19:13'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:5,date:'2026-12-09 19:13'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-1,date:'2026-12-10 18:02'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:3,date:'2026-12-10 18:02'},
+  {plat:'ig',handle:'abdullah.alba1',delta:6,date:'2026-12-11 20:07'},
+  {plat:'ig',handle:'ambdesign1420',delta:6,date:'2026-12-11 20:07'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:4,date:'2026-12-11 20:07'},
+  {plat:'ig',handle:'abdullah.alba1',delta:6,date:'2026-12-12 19:07'},
+  {plat:'ig',handle:'abdullah.alba1',delta:9,date:'2026-12-13 18:41'},
+  {plat:'ig',handle:'ambdesign1420',delta:13,date:'2026-12-13 18:41'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:8,date:'2026-12-13 18:41'},
+  {plat:'yt',handle:'PodcastWitAbdullah',delta:1,date:'2026-12-13 18:41'},
+  {plat:'sn',handle:'abdullah.alba1',delta:-2,date:'2026-12-13 19:56'},
+  {plat:'ig',handle:'abdullah.alba1',delta:-1,date:'2026-12-15 20:55'},
+  {plat:'ig',handle:'ambdesign1420',delta:-1,date:'2026-12-15 20:55'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:2,date:'2026-12-15 20:55'},
+  {plat:'sn',handle:'abdullah.alba1',delta:6,date:'2026-12-15 20:55'},
+  {plat:'ig',handle:'abdullah.alba1',delta:1,date:'2026-12-17 07:39'},
+  {plat:'tt',handle:'ambdesign1420',delta:-1,date:'2026-12-17 07:39'},
+  {plat:'tt',handle:'ambdesign1420_husaini',delta:1,date:'2026-12-17 07:39'},
+  {plat:'sn',handle:'abdullah.alba1',delta:1,date:'2026-12-17 07:39'},
+  {plat:'yt',handle:'PodcastWitAbdullah',delta:1,date:'2026-12-17 07:39'}
+];
+// فرض إعادة تعبئة البيانات لتعكس بيانات CSV الفعلية (v3)
+// Force-seed episodes & accounts automatically on every load unless user has manually added items
+(function autoSeed(){
+  try{
+    const storedV=LS('atyaf_videos',null);
+    const storedA=LS('atyaf_accounts',null);
+    const storedL=LS('atyaf_log',null);
+    const needVideos=!Array.isArray(storedV)||storedV.length<DEFAULT_VIDEOS.length||!('engagement' in (storedV[0]||{}));
+    const needAccounts=!Array.isArray(storedA)||storedA.length<DEFAULT_ACCOUNTS.length;
+    const needLog=!Array.isArray(storedL);
+    if(needVideos){
+      // Merge: keep user-added (id > 1e12 i.e. Date.now()), reseed defaults
+      const userAdded=Array.isArray(storedV)?storedV.filter(v=>v && v.id>1e12):[];
+      SS('atyaf_videos',[...DEFAULT_VIDEOS,...userAdded]);
+    }
+    if(needAccounts){
+      const userAdded=Array.isArray(storedA)?storedA.filter(a=>a && a.id>1e12):[];
+      SS('atyaf_accounts',[...DEFAULT_ACCOUNTS,...userAdded]);
+    }
+    if(needLog)SS('atyaf_log',DEFAULT_LOG);
+    SS('atyaf_data_v','v6');
+  }catch(e){SS('atyaf_videos',DEFAULT_VIDEOS);SS('atyaf_accounts',DEFAULT_ACCOUNTS);SS('atyaf_log',DEFAULT_LOG);}
+})();
+// Always start with the authoritative defaults + any user-added items
+const _storedV=LS('atyaf_videos',[]);const _storedA=LS('atyaf_accounts',[]);
+const _userVideos=Array.isArray(_storedV)?_storedV.filter(v=>v && v.id>1e12):[];
+const _userAccounts=Array.isArray(_storedA)?_storedA.filter(a=>a && a.id>1e12):[];
+let videos=[...DEFAULT_VIDEOS,..._userVideos];
+let accounts=[...DEFAULT_ACCOUNTS,..._userAccounts];
+SS('atyaf_videos',videos);SS('atyaf_accounts',accounts);
+
+// ===== TASKS =====
+const DEFAULT_TASKS=[
+  {id:1,day:'2026-12-17',title:'توصيل باسل و اية الصباح',status:'done',note:''},
+  {id:2,day:'2026-12-17',title:'إرجاع باسل و اية',status:'done',note:''},
+  {id:3,day:'2026-12-17',title:'توصيل امير و جواد الاكاديمية',status:'done',note:''},
+  {id:4,day:'2026-12-17',title:'كتابة مشاهد مولد سيد الشهداء عليه السلام',status:'done',note:''},
+  {id:5,day:'2026-12-17',title:'كتابة مشاهد مولد العباس بن علي عليهما السلام',status:'done',note:''},
+  {id:6,day:'2026-12-17',title:'كتابة مشاهد مولد علي الأكبر بن الحسين عليهما السلام',status:'done',note:''},
+  {id:7,day:'2026-12-17',title:'كتابة مشاهد مولد الحجة بن الحسن عليه السلام',status:'done',note:''},
+  {id:8,day:'2026-12-20',title:'توليد صور مشاهد ميلاد سيد الشهداء',status:'pending',note:''},
+  {id:9,day:'2026-12-20',title:'توليد مشاهد ميلاد العباس بن علي',status:'pending',note:''},
+  {id:10,day:'2026-12-20',title:'توليد مشاهد ميلاد على الأكبر',status:'pending',note:''},
+  {id:11,day:'2026-12-20',title:'توليد مشاهد ميلاد الحجة بن الحسن',status:'pending',note:''},
+  {id:12,day:'2026-12-20',title:'توليد مشاهد ميلاد سيد الشهداء',status:'pending',note:''},
+  {id:13,day:'2026-12-20',title:'توليد مشاهد ميلاد العباس بن علي',status:'pending',note:''},
+  {id:14,day:'2026-12-20',title:'توليد مشاهد ميلاد علي الأكبر',status:'pending',note:''},
+  {id:15,day:'2026-12-20',title:'توليد مشاهد ميلاد الحجة بن الحسن',status:'pending',note:''},
+  {id:16,day:'2026-12-20',title:'توليد مشاهد ميلاد الحجة بن الحسن',status:'pending',note:''}
+];
+const _storedT=LS('atyaf_tasks',null);
+const _userTasks=Array.isArray(_storedT)?_storedT.filter(t=>t && t.id>1e12):[];
+let tasks=[...DEFAULT_TASKS,..._userTasks];
+SS('atyaf_tasks',tasks);
+const totalChannelViews = videos.filter(v=>v.status!=='draft').reduce((s,v)=>s+v.views,0);
+let channel = LS('atyaf_channel',{name:'PodcastWitAbdullah',subs:56,views:totalChannelViews,goal:1000});
+if(!channel.subs){channel.subs=56;}
+if(!channel.views){channel.views=totalChannelViews;}
+if(!channel.name){channel.name='PodcastWitAbdullah';}
+if(!channel.goal){channel.goal=1000;}
+SS('atyaf_channel',channel);
+let sortKey='date';
+
+const fmt=n=>n>=1000000?(n/1000000).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'K':String(n);
+const pct=(a,b)=>b?((a-b)/b*100):0;
+
+function renderTracker(){
+  const grid=document.getElementById('trkGrid');if(!grid)return;
+  grid.innerHTML=accounts.map(a=>{
+    const p=PLAT[a.plat];const d=a.count-a.prev;const g=pct(a.count,a.prev);
+    const goalPct=a.goal?Math.min(100,(a.count/a.goal)*100):0;
+    return `<div class="pcard glass" data-id="${a.id}">
+      <div class="pcard-head">
+        <a href="${accURL(a)}" target="_blank" rel="noopener" class="pcard-logo ${p.cls}" style="text-decoration:none" title="فتح الحساب"><i class="${p.icon}"></i></a>
+        <div class="pcard-info"><div class="pcard-name">${p.name}</div><div class="pcard-handle">${a.handle}</div></div>
+        <i class="fa-solid fa-trash pcard-menu" onclick="delAccount(${a.id})" title="حذف"></i>
+      </div>
+      <div class="pcard-value"><div class="pcard-num">${fmt(a.count)}</div><div class="pcard-label">متابع</div></div>
+      <div class="pcard-delta">
+        <span class="chip ${d>=0?'up':'down'}"><i class="fa-solid fa-arrow-${d>=0?'up':'down'}"></i>${g.toFixed(1)}%</span>
+        <span style="font-size:11px;color:var(--text-mute)">${d>=0?'+':''}${fmt(Math.abs(d))} عن آخر تحديث</span>
+      </div>
+      <div class="pcard-prev">آخر تحديث: ${fmt(a.prev)} متابع</div>
+      ${a.goal?`<div class="pcard-bar"><i style="width:${goalPct}%"></i></div>
+      <div class="pcard-foot"><span>الهدف: ${fmt(a.goal)}</span><span>${goalPct.toFixed(0)}%</span></div>`:''}
+      <div class="pcard-add">
+        <input type="number" inputmode="numeric" placeholder="عدد جديد…" id="inp-${a.id}">
+        <button onclick="updateAccount(${a.id})">تحديث</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const total=accounts.reduce((s,a)=>s+a.count,0);
+  const prevTotal=accounts.reduce((s,a)=>s+a.prev,0);
+  const net=total-prevTotal;
+  document.getElementById('trkTotal').textContent=fmt(total);
+  document.getElementById('trkNet').textContent=(net>=0?'+':'')+fmt(Math.abs(net));
+  document.getElementById('trkCount').textContent=accounts.length;
+  const td=document.getElementById('trkTotalDelta');
+  const gTotal=pct(total,prevTotal);
+  td.className='chip '+(gTotal>=0?'up':'down');
+  td.innerHTML=`<i class="fa-solid fa-arrow-${gTotal>=0?'up':'down'}"></i>${Math.abs(gTotal).toFixed(1)}%`;
+  const best=[...accounts].sort((a,b)=>pct(b.count,b.prev)-pct(a.count,a.prev))[0];
+  if(best){document.getElementById('trkBest').textContent=PLAT[best.plat].name;
+    document.getElementById('trkBestVal').textContent='+'+pct(best.count,best.prev).toFixed(1)+'% نمو';}
+
+  // Podium (top 3 growth)
+  const top3=[...accounts].sort((a,b)=>pct(b.count,b.prev)-pct(a.count,a.prev)).slice(0,3);
+  const order=[top3[1],top3[0],top3[2]].filter(Boolean);
+  document.getElementById('trkPodium').innerHTML=order.map((a,i)=>{
+    const pos=a===top3[0]?1:a===top3[1]?2:3;const p=PLAT[a.plat];
+    return `<div class="podium-step p${pos}">
+      ${pos===1?'<div class="podium-crown"><i class="fa-solid fa-crown"></i></div>':''}
+      <div class="podium-badge ${p.cls}"><i class="${p.icon}"></i></div>
+      <div class="podium-name">${p.name}</div>
+      <div class="podium-val">+${pct(a.count,a.prev).toFixed(1)}%</div>
+      <div class="podium-block">${pos}</div></div>`;
+  }).join('');
+
+  // Bars (by count)
+  const sorted=[...accounts].sort((a,b)=>b.count-a.count);
+  const max=sorted[0]?.count||1;
+  document.getElementById('trkBars').innerHTML=sorted.map(a=>{
+    const p=PLAT[a.plat];
+    return `<div class="b"><div class="b-name"><i class="${p.icon}" style="margin-left:6px"></i>${p.name}</div>
+      <div class="b-track"><div class="b-fill" style="width:${(a.count/max)*100}%"></div></div>
+      <div class="b-val">${fmt(a.count)}</div></div>`;
+  }).join('');
+
+  // Goals
+  document.getElementById('trkGoals').innerHTML=accounts.filter(a=>a.goal).map(a=>{
+    const p=PLAT[a.plat];const gp=Math.min(100,(a.count/a.goal)*100);
+    return `<div class="goal">
+      <div class="goal-h"><div class="gname"><i class="${p.icon}"></i>${p.name} — ${a.handle}</div>
+        <div class="gpct">${gp.toFixed(1)}%</div></div>
+      <div class="goal-bar"><i style="width:${gp}%"></i></div>
+      <div class="goal-meta"><span>${fmt(a.count)} من ${fmt(a.goal)}</span><span>باقي: ${fmt(Math.max(0,a.goal-a.count))}</span></div>
+    </div>`;
+  }).join('')||'<div style="text-align:center;padding:20px;color:var(--text-mute)">لا توجد أهداف محددة بعد</div>';
+
+  renderLog();
+  SS('atyaf_accounts',accounts);
+}
+
+function renderLog(){
+  const log=LS('atyaf_log',[]);
+  const el=document.getElementById('trkLog');if(!el)return;
+  if(!log.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-mute)">لا يوجد سجل بعد. ابدأ بتحديث حساب.</div>';return;}
+  el.innerHTML=log.slice().reverse().slice(0,30).map(l=>{
+    const p=PLAT[l.plat];const d=l.delta;
+    return `<div class="op">
+      <div class="op-icon ${p.cls}"><i class="${p.icon}"></i></div>
+      <div class="op-txt">${p.name} — ${l.handle}<small>${l.date}</small></div>
+      <div class="op-val" style="color:${d>=0?'var(--ok)':'var(--danger)'}">${d>=0?'+':''}${fmt(Math.abs(d))}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateAccount(id){
+  const inp=document.getElementById('inp-'+id);const v=parseInt(inp.value);
+  if(!v||v<0)return;
+  const a=accounts.find(x=>x.id===id);const delta=v-a.count;
+  a.prev=a.count;a.count=v;a.history=(a.history||[]).concat(v).slice(-10);
+  const log=LS('atyaf_log',[]);
+  log.push({plat:a.plat,handle:a.handle,delta,date:new Date().toLocaleString('ar-SA',{dateStyle:'short',timeStyle:'short'})});
+  SS('atyaf_log',log);
+  inp.value='';
+  renderTracker();
+}
+function addAccount(){
+  const plat=document.getElementById('addPlat').value;
+  const handle=document.getElementById('addHandle').value.trim()||'@account';
+  const count=parseInt(document.getElementById('addCount').value)||0;
+  const goal=parseInt(document.getElementById('addGoal').value)||0;
+  const url=document.getElementById('addUrl').value.trim()||undefined;
+  const id=Date.now();
+  accounts.push({id,plat,handle,url,count,prev:count,goal,history:[count]});
+  ['addHandle','addCount','addGoal','addUrl'].forEach(i=>document.getElementById(i).value='');
+  renderTracker();renderAccountsGrid();renderDashAccounts();
+}
+function delAccount(id){
+  accounts=accounts.filter(a=>a.id!==id);renderTracker();
+}
+function clearLog(){SS('atyaf_log',[]);renderLog();}
+
+// ===== CHANNEL =====
+const HADITHS=[
+  {s:'رسول الله ﷺ',t:'إنّما بُعثتُ لأُتمِّم مكارم الأخلاق.',src:'بحار الأنوار، ج 68، ص 382'},
+  {s:'الإمام علي عليه السلام',t:'قيمةُ كلِّ امرئٍ ما يُحسِنُه.',src:'نهج البلاغة، الحكمة 81'},
+  {s:'الصدّيقة فاطمة الزهراء عليها السلام',t:'مَن أصعد إلى الله خالصَ عبادتِه أهبط اللهُ إليه أفضلَ مصلحتِه.',src:'بحار الأنوار، ج 75، ص 316'},
+  {s:'الإمام الحسن المجتبى عليه السلام',t:'النّاسُ طالبانِ: طالبُ دنيا حتّى إذا أدركها هلك، وطالبُ آخرةٍ حتّى إذا أدركها فرِح.',src:'تحف العقول، ص 234'},
+  {s:'الإمام الحسين عليه السلام',t:'إنّ النّاسَ عبيدُ الدّنيا، والدّينُ لَعِقٌ على ألسنتِهم، يحوطونه ما درّت معايشُهم، فإذا مُحِّصوا بالبلاء قلّ الدّيّانون.',src:'تحف العقول، ص 245'},
+  {s:'الإمام زين العابدين عليه السلام',t:'إنّ المعرفةَ بكمال دين المسلم تركُه الكلامَ فيما لا يعنيه.',src:'الكافي، ج 2، ص 240'},
+  {s:'الإمام الباقر عليه السلام',t:'ما من عبادةٍ أفضلَ عند الله من عِفّة بطنٍ وفرْج.',src:'الكافي، ج 2، ص 79'},
+  {s:'الإمام الصادق عليه السلام',t:'العلماءُ ورثةُ الأنبياء، وذاك أنّ الأنبياء لم يورِّثوا درهماً ولا ديناراً، وإنّما ورّثوا أحاديثَ من أحاديثهم.',src:'الكافي، ج 1، ص 32'},
+  {s:'الإمام الكاظم عليه السلام',t:'مَن أراد أن يكون أقوى النّاس فليتوكّل على الله.',src:'تحف العقول، ص 390'},
+  {s:'الإمام الرضا عليه السلام',t:'صديقُ كلّ امرئٍ عقلُه، وعدوُّه جهلُه.',src:'الكافي، ج 1، ص 11'},
+  {s:'الإمام الجواد عليه السلام',t:'مَن استحسنَ قبيحاً كان شريكاً فيه.',src:'كشف الغمّة، ج 2، ص 349'},
+  {s:'الإمام الهادي عليه السلام',t:'النّاسُ في الدّنيا بالأموال، وفي الآخرة بالأعمال.',src:'بحار الأنوار، ج 75، ص 374'},
+  {s:'الإمام العسكري عليه السلام',t:'مَن كان الوَرعُ سجيّتَه، والكَرمُ طبيعتَه، والحِلمُ خِلّتَه كَثُر صديقُه.',src:'تحف العقول، ص 489'},
+  {s:'الإمام المهدي عجّل الله فرجه',t:'فأمّا الحوادثُ الواقعةُ فارجعوا فيها إلى رواة حديثنا، فإنّهم حجّتي عليكم، وأنا حجّةُ الله عليهم.',src:'كمال الدّين وتمام النّعمة، ج 2، ص 484'},
+  {s:'الإمام علي عليه السلام',t:'الصّبرُ من الإيمان بمنزلةِ الرأس من الجسد، ولا إيمانَ لمن لا صبرَ له.',src:'نهج البلاغة، الحكمة 82'},
+  {s:'الإمام الصادق عليه السلام',t:'إنّ خيارَكم أُولو النُّهى، قيل: يا رسول الله ومَن أُولو النُّهى؟ قال: هم أُولو الأخلاق الحسنة.',src:'الكافي، ج 2، ص 240'}
+];
+function _dayOfYear(d){const s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000);}
+function renderHadith(){
+  try{
+    const box=document.getElementById('hadithText');
+    const srcEl=document.getElementById('hadithSource');
+    const dayEl=document.getElementById('hadithDay');
+    if(!box||!srcEl)return;
+    const now=new Date();
+    const idx=_dayOfYear(now)%HADITHS.length;
+    const h=HADITHS[idx];
+    box.innerHTML=`<span style="color:var(--gold);font-weight:700">عن ${h.s}</span><span style="color:var(--text-dim)"> : </span><span class="htx">${h.t}</span>`;
+    srcEl.innerHTML=`<i class="fa-solid fa-link" style="font-size:10px"></i> <a href="https://hadith.inoor.ir/ar" target="_blank" rel="noopener" style="color:var(--text-mute);text-decoration:none">${h.src}</a>`;
+    if(dayEl){const pad=n=>String(n).padStart(2,'0');dayEl.textContent=`${pad(now.getDate())}/${pad(now.getMonth()+1)}`;}
+  }catch(e){}
+}
+function renderDashRibbon(){renderHadith();}
+// Re-check every 5 minutes so the hadith flips at midnight on long-lived sessions
+setInterval(renderHadith,5*60*1000);
+function tickClock(){
+  const el=document.getElementById('liveClock');if(!el)return;
+  const d=new Date();
+  const pad=n=>String(n).padStart(2,'0');
+  let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12;if(h===0)h=12;
+  el.textContent=`${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${ap}`;
+}
+setInterval(tickClock,1000);tickClock();
+setTimeout(renderHadith,50);
+function renderChannel(){
+  const total=videos.reduce((s,v)=>s+v.views,0);
+  const avg=videos.length?Math.round(total/videos.length):0;
+  document.getElementById('chSubs').textContent=fmt(channel.subs);
+  document.getElementById('chViews').textContent=fmt(channel.views||total);
+  document.getElementById('chCount').textContent=videos.length;
+  document.getElementById('chAvg').textContent=fmt(avg);
+  const longCount=videos.filter(v=>v.type!=='short').length;
+  const shortCount=videos.filter(v=>v.type==='short').length;
+  const el1=document.getElementById('chLong');if(el1)el1.textContent=longCount;
+  const el2=document.getElementById('chShort');if(el2)el2.textContent=shortCount;
+  document.getElementById('chName').value=channel.name||'';
+  document.getElementById('chSubsInp').value=channel.subs||'';
+  document.getElementById('chViewsInp').value=channel.views||'';
+  document.getElementById('chGoal').value=channel.goal||'';
+
+  // videos table
+  const sorted=[...videos].sort((a,b)=>sortKey==='date'?new Date(b.date)-new Date(a.date):b[sortKey]-a[sortKey]);
+  const nn=x=>(x==null||x===''||isNaN(x))?'—':x;
+  const today=new Date();
+  document.getElementById('vTbody').innerHTML=sorted.map((v,i)=>{
+    const typeLabel=v.type==='short'?'شورت':'طويل';
+    const statusLabel=v.status==='draft'?'مسودة':(v.status==='scheduled'?'مجدول':'تم النشر');
+    const statusColor=v.status==='draft'?'#ffb86b':(v.status==='scheduled'?'#38bdf8':'#5ee6a8');
+    // Auto-calculated metrics
+    const periodAuto=v.date?Math.max(1,Math.floor((today-new Date(v.date))/86400000)):null;
+    const dailyAuto=periodAuto?(v.views/periodAuto):null;
+    const erAuto=v.views?((v.likes+v.comments)/v.views*100):0;
+    return `<tr data-id="${v.id}">
+      <td class="vnum" style="color:var(--text-mute);font-weight:700">${i+1}</td>
+      <td style="text-align:right"><input type="text" value="${v.title}" onchange="editVideo(${v.id},'title',this.value)"></td>
+      <td class="vnum"><span class="tag-pill" style="background:${v.type==='short'?'rgba(255,184,107,.14)':'rgba(56,189,248,.14)'};color:${v.type==='short'?'#ffb86b':'#38bdf8'}">${typeLabel}</span></td>
+      <td class="vnum"><span class="tag-pill" style="background:rgba(255,255,255,.05);color:${statusColor}">${statusLabel}</span></td>
+      <td class="vnum">${nn(v.duration)}</td>
+      <td class="vdate"><input type="date" value="${v.date}" onchange="editVideo(${v.id},'date',this.value)"></td>
+      <td class="vnum"><input type="number" value="${v.views}" onchange="editVideo(${v.id},'views',+this.value)" style="max-width:80px"></td>
+      <td class="vnum"><input type="number" value="${v.likes}" onchange="editVideo(${v.id},'likes',+this.value)" style="max-width:60px"></td>
+      <td class="vnum"><input type="number" value="${v.comments}" onchange="editVideo(${v.id},'comments',+this.value)" style="max-width:60px"></td>
+      <td class="vnum">${nn(v.hours)}</td>
+      <td class="vnum">${nn(v.ctr)}</td>
+      <td class="vnum">${nn(v.minPerView)}</td>
+      <td class="vnum">${nn(v.retention)}</td>
+      <td class="vnum" style="color:var(--text-dim)">${nn(periodAuto)}</td>
+      <td class="vnum" style="color:var(--text-dim)">${dailyAuto==null?'—':dailyAuto.toFixed(1)}</td>
+      <td class="vnum"><span class="vgrow ${erAuto>=4?'up':'down'}">${erAuto.toFixed(1)}%</span></td>
+      <td><button class="btn-del" onclick="delVideo(${v.id})"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>`;
+  }).join('');
+
+  // top 5 bars
+  const top=[...videos].sort((a,b)=>b.views-a.views).slice(0,5);
+  const max=top[0]?.views||1;
+  document.getElementById('vBars').innerHTML=top.map(v=>`
+    <div class="b"><div class="b-name">${v.title}</div>
+    <div class="b-track"><div class="b-fill" style="width:${(v.views/max)*100}%"></div></div>
+    <div class="b-val">${fmt(v.views)}</div></div>`).join('')||'<div style="color:var(--text-mute);text-align:center;padding:20px">أضف أول فيديو</div>';
+
+  // channel goal
+  if(channel.goal){
+    const gp=Math.min(100,(channel.subs/channel.goal)*100);
+    document.getElementById('chGoalBox').innerHTML=`
+      <div class="goal-h"><div class="gname"><i class="fa-brands fa-youtube i-green"></i>${channel.name} — المشتركون</div>
+        <div class="gpct">${gp.toFixed(1)}%</div></div>
+      <div class="goal-bar"><i style="width:${gp}%"></i></div>
+      <div class="goal-meta"><span>${fmt(channel.subs)} من ${fmt(channel.goal)}</span><span>باقي: ${fmt(Math.max(0,channel.goal-channel.subs))}</span></div>`;
+  }
+  SS('atyaf_videos',videos);SS('atyaf_channel',channel);
+  try{renderDashRibbon();}catch(e){}
+}
+function saveChannel(){
+  channel.name=document.getElementById('chName').value||channel.name;
+  channel.subs=+document.getElementById('chSubsInp').value||channel.subs;
+  channel.views=+document.getElementById('chViewsInp').value||channel.views;
+  channel.goal=+document.getElementById('chGoal').value||channel.goal;
+  renderChannel();
+}
+function addVideo(){
+  const g=i=>document.getElementById(i),n=i=>{const v=g(i).value;return v===''?null:+v;};
+  const title=g('vTitle').value.trim();if(!title)return;
+  videos.push({
+    id:Date.now(),title,
+    type:g('vType').value||'long',
+    status:g('vStatus').value||'pub',
+    duration:n('vDuration')||0,
+    date:g('vDate').value||new Date().toISOString().slice(0,10),
+    time:g('vTime').value||'',
+    ruling:g('vRuling').value||'',
+    views:n('vViews')||0,likes:n('vLikes')||0,comments:n('vComments')||0,
+    hours:n('vHours')||0,ctr:n('vCtr')||0,
+    minPerView:n('vMpv'),retention:n('vRet')
+  });
+  ['vTitle','vDate','vTime','vViews','vLikes','vComments','vDuration','vHours','vCtr','vMpv','vRet'].forEach(i=>g(i).value='');
+  g('vRuling').value='';
+  renderChannel();
+}
+function editVideo(id,k,v){const x=videos.find(v=>v.id===id);if(x){x[k]=v;renderChannel();}}
+function delVideo(id){videos=videos.filter(v=>v.id!==id);renderChannel();}
+function resetVideos(){videos=JSON.parse(JSON.stringify(DEFAULT_VIDEOS));SS('atyaf_videos',videos);renderChannel();}
+function exportCSV(){
+  const H=['#','عنوان الحلقة','النوع','الحالة','مدة الحلقة (دقيقة)','تاريخ النشر','الساعة','حكم أهل البيت عليهم السلام','المشاهدات','الإعجابات','التعليقات','وقت المشاهدة (ساعات)','CTR (%)','المدة (يوم)','نسبة الحلقة من الإجمالي (%)','متوسط يومي','نسبة التفاعل (%)','دقائق/مشاهدة','نسبة الاحتفاظ (%)','زيادة المشاهدات عن القراءة السابقة (%)'];
+  const typeAr=t=>t==='short'?'شورت':'طويل';
+  const statAr=s=>s==='draft'?'مسودة':(s==='scheduled'?'مجدول':'تم النشر');
+  const esc=v=>{if(v==null)return'';const s=String(v);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const rows=[H.join(',')];
+  [...videos].forEach((v,i)=>{
+    rows.push([i+1,v.title,typeAr(v.type),statAr(v.status),v.duration,v.date,v.time||'',v.ruling||'',v.views,v.likes,v.comments,v.hours,v.ctr,v.period,v.share,v.dailyAvg,v.engagement,v.minPerView,v.retention,v.growth].map(esc).join(','));
+  });
+  const csv='\uFEFF'+rows.join('\n');
+  const filename='podcast-views-'+new Date().toISOString().slice(0,10)+'.csv';
+  const toast=(msg,ok=true)=>{const m=document.createElement('div');m.textContent=msg;m.style.cssText=`position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:${ok?'rgba(5,105,133,.95)':'rgba(180,40,60,.95)'};color:#fff;padding:12px 24px;border-radius:12px;z-index:9999;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)`;document.body.appendChild(m);setTimeout(()=>m.remove(),3000);};
+  (async()=>{
+    if(!window.claude||typeof window.claude.use!=='function'){toast('التصدير غير متاح في وضع المعاينة هذا',false);return;}
+    try{
+      const dl=await window.claude.use('downloads');
+      if(!dl){toast('التصدير غير مفعّل لهذا المستعرض',false);return;}
+      await dl.save({filename,data:csv,mimeType:'text/csv'});
+      toast('تم تصدير '+videos.length+' حلقة');
+    }catch(e){toast('فشل التصدير: '+(e?.message||e),false);}
+  })();
+}
+function importCSV(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const text=ev.target.result.replace(/^\uFEFF/,'');
+      const lines=text.split(/\r?\n/).filter(l=>l.trim());
+      if(lines.length<2)return;
+      const parse=line=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(q){if(c==='"'&&line[i+1]==='"'){cur+='"';i++;}else if(c==='"'){q=false;}else cur+=c;}else{if(c===','){out.push(cur);cur='';}else if(c==='"')q=true;else cur+=c;}}out.push(cur);return out;};
+      const num=s=>{if(s==null||s==='')return null;const n=parseFloat(String(s).replace(/,/g,''));return isNaN(n)?null:n;};
+      const imported=[];
+      for(let i=1;i<lines.length;i++){
+        const c=parse(lines[i]);if(c.length<6)continue;
+        imported.push({
+          id:Date.now()+i,
+          title:(c[1]||'').trim(),
+          type:/شورت|short/i.test(c[2]||'')?'short':'long',
+          status:/مسودة|draft/i.test(c[3]||'')?'draft':(/مجدول|scheduled/i.test(c[3]||'')?'scheduled':'pub'),
+          duration:num(c[4])||0,
+          date:(c[5]||'').trim(),
+          time:(c[6]||'').trim(),
+          ruling:(c[7]||'').trim(),
+          views:num(c[8])||0,likes:num(c[9])||0,comments:num(c[10])||0,
+          hours:num(c[11])||0,ctr:num(c[12])||0,
+          period:num(c[13]),share:num(c[14]),dailyAvg:num(c[15]),
+          engagement:num(c[16]),minPerView:num(c[17]),retention:num(c[18]),growth:num(c[19])
+        });
+      }
+      if(imported.length){videos=imported;SS('atyaf_videos',videos);renderChannel();
+        const m=document.createElement('div');m.textContent=`تم استيراد ${imported.length} حلقة`;m.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(5,105,133,.95);color:#fff;padding:12px 24px;border-radius:12px;z-index:9999;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)';document.body.appendChild(m);setTimeout(()=>m.remove(),2500);
+      }
+    }catch(err){console.error(err);}
+    e.target.value='';
+  };r.readAsText(f,'utf-8');
+}
+function sortVideos(k){sortKey=k;renderChannel();
+  document.querySelectorAll('#view-channel .tab-pill').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');}
+
+// Period filter clicks
+document.querySelectorAll('#trkPeriod button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#trkPeriod button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+}));
+
+// Run on nav
+document.querySelectorAll('.nav-item[data-view]').forEach(item=>{
+  item.addEventListener('click',()=>{
+    setTimeout(()=>{
+      if(item.dataset.view==='tracker')renderTracker();
+      if(item.dataset.view==='channel')renderChannel();
+      if(item.dataset.view==='accounts')renderAccountsGrid();
+    },50);
+  });
+});
+// Move tracker content into the Metrics tab panel inside Accounts view
+(function(){const src=document.getElementById('trackerContentSource');const dest=document.getElementById('tabPanelMetrics');if(src&&dest){while(src.firstChild)dest.appendChild(src.firstChild);src.remove();}})();
+let _accActiveTab='my';
+function switchAccTab(key){
+  _accActiveTab=key;
+  document.querySelectorAll('.acc-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
+  const my=document.getElementById('tabPanelMy');if(my)my.style.display=key==='my'?'':'none';
+  const mt=document.getElementById('tabPanelMetrics');if(mt)mt.style.display=key==='metrics'?'':'none';
+  const lbl=document.getElementById('accPageBtnLabel');if(lbl)lbl.textContent=key==='metrics'?'إضافة حساب للعدّاد':'إضافة حساب';
+  if(key==='metrics')try{renderTracker();}catch(e){}
+  if(key==='my')try{renderAccountsGrid();}catch(e){}
+}
+// ===== TASKS logic (new design) =====
+const _MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const _DOW_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function _shortDate(iso){try{const d=new Date(iso);return `${_DOW_EN[d.getDay()]} ${d.getDate()} ${_MON_EN[d.getMonth()]}`;}catch(e){return iso;}}
+function _withinPeriod(iso,now,period){
+  const d=new Date(iso);if(isNaN(d))return false;
+  if(period==='day')return d.toDateString()===now.toDateString();
+  if(period==='week'){const ns=new Date(now);ns.setDate(now.getDate()-now.getDay());ns.setHours(0,0,0,0);const ne=new Date(ns);ne.setDate(ns.getDate()+7);return d>=ns&&d<ne;}
+  if(period==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+  if(period==='year')return d.getFullYear()===now.getFullYear();
+  return false;
+}
+let _tkPage=0;const _TK_PER_PAGE=25;
+function tkPage(dir){const totalPages=Math.max(1,Math.ceil(tasks.length/_TK_PER_PAGE));_tkPage=Math.max(0,Math.min(totalPages-1,_tkPage+(dir>0?-1:1)));renderTasks();}
+function _cycle(s){return s==='done'?'no':s==='no'?'partial':s==='partial'?'pending':'done';}
+function setTaskStatus(id,st){const t=tasks.find(x=>x.id===id);if(!t)return;t.status=st;t.completedDay=st==='done'?new Date().toISOString().slice(0,10):null;SS('atyaf_tasks',tasks);renderTasks();}
+function editTaskTitle(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  const card=document.querySelector('[data-tk-id="'+id+'"] .tk-title-text');
+  if(!card){const nv=window.prompt&&prompt('عدّل عنوان المهمة:',t.title);if(nv!==null&&nv&&nv.trim()){t.title=nv.trim();SS('atyaf_tasks',tasks);renderTasks();}return;}
+  card.setAttribute('contenteditable','true');card.focus();
+  const sel=window.getSelection();const range=document.createRange();range.selectNodeContents(card);sel.removeAllRanges();sel.addRange(range);
+  const save=()=>{const nv=card.textContent.trim();card.removeAttribute('contenteditable');card.onblur=null;card.onkeydown=null;if(nv&&nv!==t.title){t.title=nv;SS('atyaf_tasks',tasks);renderTasks();}};
+  card.onblur=save;
+  card.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();card.blur();}if(e.key==='Escape'){card.textContent=t.title;card.blur();}};
+}
+function editTaskDate(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  const span=document.querySelector('[data-tk-id="'+id+'"] .tk-date');
+  if(!span)return;
+  const cur=t.day||new Date().toISOString().slice(0,10);
+  span.innerHTML='<input type="date" value="'+cur+'" style="background:#111;color:#f5f5f5;border:1px solid #38bdf8;border-radius:6px;padding:3px 6px;font-size:11px;direction:ltr">';
+  const inp=span.querySelector('input');inp.focus();
+  const save=()=>{const v=inp.value;if(v&&v!==t.day){t.day=v;SS('atyaf_tasks',tasks);}renderTasks();};
+  inp.onchange=save;inp.onblur=save;
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save();}if(e.key==='Escape'){renderTasks();}};
+}
+
+function renderTasks(){
+  const tbody=document.getElementById('tkGrid');if(!tbody)return;
+  const now=new Date();
+  const total=tasks.length,done=tasks.filter(t=>t.status==='done').length,rem=total-done;
+  const pct=total?Math.round(done/total*100):0;
+  const g=i=>document.getElementById(i);
+  if(g('tkTotal'))g('tkTotal').textContent=total;
+  if(g('tkDone'))g('tkDone').textContent=done;
+  if(g('tkRemaining'))g('tkRemaining').textContent=rem;
+  if(g('tkPct'))g('tkPct').textContent=pct+'%';
+  const arc=g('tkRingArc');if(arc){const C=2*Math.PI*58;arc.setAttribute('stroke-dasharray',C);arc.setAttribute('stroke-dashoffset',C*(1-pct/100));}
+  // Periods
+  [['day','Today'],['week','Week'],['month','Month'],['year','Year']].forEach(([p,lbl])=>{
+    const key=p.charAt(0).toUpperCase()+p.slice(1);
+    const a=tasks.filter(t=>_withinPeriod(t.day,now,p));
+    const d=a.filter(t=>t.status==='done').length;
+    const add=a.length;
+    const pctP=add?Math.round(d/add*100):0;
+    const ea=g('tkAdd'+key),ed=g('tkDone'+key),bar=g('tkBar'+key);
+    if(ea)ea.textContent=add;
+    if(ed)ed.textContent=d;
+    if(bar)bar.style.width=pctP+'%';
+  });
+  // Banner
+  const banner=g('tkBanner');
+  if(banner){
+    if(total>0&&done===total){banner.textContent='🎉 كل المهام تمّت، يعطيك العافية';banner.style.display='';}
+    else if(total>0&&done/total>=.8){banner.textContent='🔥 اقتربت — أنجزت '+pct+'٪ من مهامك';banner.style.display='';}
+    else banner.style.display='none';
+  }
+  // Table
+  if(!tasks.length){tbody.innerHTML='<div style="padding:40px;color:var(--text-mute);text-align:center;grid-column:span 2">لا توجد مهام بعد — أضف أول مهمة من النموذج أعلاه</div>';const pl=g('tkPageLbl');if(pl)pl.textContent='صفحة 1 من 1';return;}
+  const sorted=[...tasks].sort((a,b)=>new Date(b.day)-new Date(a.day)||(a.sequence||0)-(b.sequence||0));
+  const totalPages=Math.max(1,Math.ceil(sorted.length/_TK_PER_PAGE));
+  if(_tkPage>=totalPages)_tkPage=totalPages-1;
+  const start=_tkPage*_TK_PER_PAGE;
+  const slice=sorted.slice(start,start+_TK_PER_PAGE);
+  const pl=g('tkPageLbl');if(pl)pl.textContent=`صفحة ${_tkPage+1} من ${totalPages}`;
+  tbody.innerHTML=slice.map((t,i)=>{
+    const st=t.status;
+    return `<div class="tk-card ${st==='done'?'done':''}" data-tk-id="${t.id}">
+      <span class="tk-seq">${start+i+1}</span>
+      <div class="tk-title"><span class="tk-title-text">${t.title}</span><small onclick="editTaskTitle(${t.id})" style="cursor:pointer">عدّل</small>${t.note?`<span class="tk-note-inline">${t.note}</span>`:''}</div>
+      <span class="tk-date" onclick="editTaskDate(${t.id})" title="اضغط لتغيير التاريخ" style="cursor:pointer">${_shortDate(t.day)}</span>
+      <button class="tk-ck ${st==='done'?'on-done':''}" onclick="setTaskStatus(${t.id},'${st==='done'?'pending':'done'}')" title="تمت">✓</button>
+      <button class="tk-ck ${st==='partial'?'on-part':''}" onclick="setTaskStatus(${t.id},'${st==='partial'?'pending':'partial'}')" title="جزئي">◐</button>
+      <button class="tk-ck ${st==='no'?'on-no':''}" onclick="setTaskStatus(${t.id},'${st==='no'?'pending':'no'}')" title="لم تتم">✕</button>
+      <span title="ملاحظة" style="text-align:center">${t.note?'<i class="fa-solid fa-file-lines" style="color:var(--accent)"></i>':'<i class="fa-regular fa-file" style="color:var(--text-mute);opacity:.4"></i>'}</span>
+      <button class="t-del" onclick="delTask(${t.id})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+    </div>`;
+  }).join('');
+}
+function addTask(){
+  const g=i=>document.getElementById(i);
+  const title=g('taskTitleInp').value.trim();if(!title){g('taskTitleInp').focus();return;}
+  const day=g('taskDayInp').value||new Date().toISOString().slice(0,10);
+  const note=g('taskNoteInp').value.trim();
+  const id=Date.now();
+  tasks.push({id,day,title,status:'pending',note,sequence:tasks.length+1,sortOrder:tasks.filter(t=>t.day===day).length+1,createdDay:new Date().toISOString().slice(0,10),completedDay:null});
+  SS('atyaf_tasks',tasks);
+  ['taskTitleInp','taskNoteInp'].forEach(i=>g(i).value='');
+  renderTasks();
+}
+function toggleTask(id){setTaskStatus(id, (tasks.find(x=>x.id===id)||{}).status==='done'?'pending':'done');}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);SS('atyaf_tasks',tasks);renderTasks();}
+
+// Audience segments
+let segments=(function(){try{return JSON.parse(localStorage.getItem('atyaf_segments')||'[]');}catch(e){return [];}})();
+function toggleSegForm(){const c=document.getElementById('segFormCard');if(!c)return;c.style.display=c.style.display==='none'?'':'none';if(c.style.display===''){const n=document.getElementById('segName');if(n)n.focus();}}
+function addSegment(){
+  const g=i=>document.getElementById(i);
+  const name=(g('segName')||{}).value||'';if(!name.trim()){g('segName').focus();return;}
+  segments.push({id:Date.now(),name:name.trim(),age:(g('segAge')||{}).value||'',region:(g('segRegion')||{}).value||'',interest:(g('segInterest')||{}).value||''});
+  localStorage.setItem('atyaf_segments',JSON.stringify(segments));
+  ['segName','segAge','segRegion','segInterest'].forEach(i=>{const e=g(i);if(e)e.value='';});
+  renderSegments();
+}
+function delSegment(id){segments=segments.filter(s=>s.id!==id);localStorage.setItem('atyaf_segments',JSON.stringify(segments));renderSegments();}
+function renderSegments(){
+  const list=document.getElementById('segList');if(!list)return;
+  if(!segments.length){list.innerHTML='<div style="padding:20px;color:var(--text-mute);text-align:center;grid-column:1/-1">لا توجد شرائح بعد — اضغط «شريحة جمهور» لإضافة أول شريحة</div>';return;}
+  list.innerHTML=segments.map(s=>`<div class="card glass" style="padding:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-weight:700;color:var(--accent);font-size:15px"><i class="fa-solid fa-user-group" style="margin-left:6px"></i>${s.name}</div>
+      <button class="t-del" onclick="delSegment(${s.id})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    ${s.age?`<div style="font-size:12px;color:var(--text-mute);margin:3px 0"><i class="fa-solid fa-user" style="width:14px"></i> ${s.age}</div>`:''}
+    ${s.region?`<div style="font-size:12px;color:var(--text-mute);margin:3px 0"><i class="fa-solid fa-location-dot" style="width:14px"></i> ${s.region}</div>`:''}
+    ${s.interest?`<div style="font-size:12px;color:var(--text-mute);margin:3px 0"><i class="fa-solid fa-heart" style="width:14px"></i> ${s.interest}</div>`:''}
+  </div>`).join('');
+}
+renderSegments();
+
+function renderAllAccountsViews(){try{renderTracker();}catch(e){}try{renderChannel();}catch(e){}try{renderDashAccounts();}catch(e){}try{renderAccountsGrid();}catch(e){}try{renderDashRibbon();}catch(e){}try{renderTasks();}catch(e){}}
+renderAllAccountsViews();
+document.addEventListener('DOMContentLoaded',renderAllAccountsViews);
+setTimeout(renderAllAccountsViews,100);
+setTimeout(renderAllAccountsViews,500);
+function switchView(key){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const nav=document.querySelector(`.nav-item[data-view="${key}"]`);if(nav)nav.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const v=document.getElementById('view-'+key);if(v)v.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{if(key==='tracker')renderTracker();if(key==='channel')renderChannel();if(key==='accounts')renderAccountsGrid();},40);
+}
+function goToAddAccount(){switchView('accounts');setTimeout(()=>{switchAccTab('my');setTimeout(()=>{const t=document.getElementById('myAddHandle');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();}},100);},50);}
+function accPageBtnClick(){
+  if(_accActiveTab==='metrics'){
+    const t=document.getElementById('addHandle');
+    if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();}
+  } else {
+    const t=document.getElementById('myAddHandle');
+    if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();}
+  }
+}
+function addAccountFromMy(){
+  const g=i=>document.getElementById(i);
+  const plat=g('myAddPlat').value;
+  const handle=g('myAddHandle').value.trim();
+  if(!handle){g('myAddHandle').focus();return;}
+  const count=parseInt(g('myAddCount').value)||0;
+  const goal=parseInt(g('myAddGoal').value)||0;
+  const url=g('myAddUrl').value.trim()||undefined;
+  accounts.push({id:Date.now(),plat,handle,url,count,prev:count,goal,history:[count]});
+  ['myAddHandle','myAddCount','myAddGoal','myAddUrl'].forEach(i=>g(i).value='');
+  SS('atyaf_accounts',accounts);
+  try{renderAccountsGrid();}catch(e){}try{renderTracker();}catch(e){}try{renderDashAccounts();}catch(e){}
+  const m=document.createElement('div');m.textContent='تمت إضافة الحساب @'+handle;m.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(5,105,133,.95);color:#fff;padding:12px 24px;border-radius:12px;z-index:9999;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)';document.body.appendChild(m);setTimeout(()=>m.remove(),2500);
+}
+function renderAccountsGrid(){
+  const el=document.getElementById('accountsGrid');if(!el)return;
+  const platMap={ig:{name:'Instagram',i:'fa-brands fa-instagram',c:'#e1306c'},tt:{name:'TikTok',i:'fa-brands fa-tiktok',c:'#fff'},yt:{name:'YouTube',i:'fa-brands fa-youtube',c:'#ff0000'},sn:{name:'Snapchat',i:'fa-brands fa-snapchat',c:'#fffc00'},tw:{name:'X (Twitter)',i:'fa-brands fa-x-twitter',c:'#fff'},fb:{name:'Facebook',i:'fa-brands fa-facebook-f',c:'#1877f2'},li:{name:'LinkedIn',i:'fa-brands fa-linkedin-in',c:'#0a66c2'},th:{name:'Threads',i:'fa-brands fa-threads',c:'#fff'}};
+  const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':String(n);
+  // Platform summary (aggregated totals per platform)
+  const sumEl=document.getElementById('platformSummary');
+  if(sumEl){
+    const byPlat={};
+    accounts.forEach(a=>{if(!byPlat[a.plat])byPlat[a.plat]={count:0,prev:0,n:0};byPlat[a.plat].count+=a.count;byPlat[a.plat].prev+=a.prev;byPlat[a.plat].n++;});
+    sumEl.innerHTML=Object.entries(byPlat).map(([plat,s])=>{
+      const p=platMap[plat]||{name:plat,i:'fa-solid fa-at',c:'#38bdf8'};
+      const d=s.count-s.prev;const pct=s.prev>0?((d/s.prev)*100):0;
+      const firstAcc=accounts.find(a=>a.plat===plat);
+      const firstUrl=firstAcc?accURL(firstAcc):'#';
+      return `<div class="kpi glass k1">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">${p.name}</div>
+            <div class="kpi-value">${fmtN(s.count)}</div>
+            <div style="font-size:11px;color:var(--text-mute);margin-top:4px">${s.n} ${s.n>1?'حسابات':'حساب'}</div>
+          </div>
+          <a href="${firstUrl}" target="_blank" rel="noopener" class="kpi-icon" style="color:${p.c};text-decoration:none;cursor:pointer" title="فتح ${p.name}"><i class="${p.i}"></i></a>
+        </div>
+        <div class="kpi-meta"><span class="chip ${d>=0?'up':'down'}">${d>=0?'+':''}${pct.toFixed(1)}%</span><span style="color:var(--text-mute)">${d>=0?'+':''}${d} متابع</span></div>
+      </div>`;
+    }).join('');
+  }
+  el.innerHTML=accounts.map(a=>{
+    const p=platMap[a.plat]||{name:a.plat,i:'fa-solid fa-at',c:'#38bdf8'};
+    const d=a.count-a.prev;
+    const pct=a.prev>0?((d/a.prev)*100):0;
+    const cls=d>=0?'up':'down';
+    const sign=d>=0?'+':'';
+    const url=accURL(a);
+    return `<div class="kpi glass k1">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-label">${p.name}</div>
+          <div class="kpi-value">${fmtN(a.count)}</div>
+          <a href="${url}" target="_blank" rel="noopener" style="font-size:11px;color:var(--accent);margin-top:4px;direction:ltr;text-align:right;display:inline-block;text-decoration:none">@${a.handle} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:9px"></i></a>
+        </div>
+        <a href="${url}" target="_blank" rel="noopener" class="kpi-icon" style="color:${p.c};text-decoration:none;cursor:pointer" title="فتح ${p.name}"><i class="${p.i}"></i></a>
+      </div>
+      <div class="kpi-meta">
+        <span class="chip ${cls}">${sign}${pct.toFixed(1)}%</span>
+        <span style="color:var(--text-mute)">${sign}${d} متابع</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderDashAccounts(){
+  const el=document.getElementById('dashAccounts');if(!el)return;
+  const platMap={ig:{c:'acc-ig',i:'fa-brands fa-instagram',unit:'متابع'},tt:{c:'acc-tt',i:'fa-brands fa-tiktok',unit:'متابع'},yt:{c:'acc-yt',i:'fa-brands fa-youtube',unit:'مشترك'},sn:{c:'acc-sc',i:'fa-brands fa-snapchat',unit:'متابع'},tw:{c:'acc-tw',i:'fa-brands fa-x-twitter',unit:'متابع'}};
+  const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':String(n);
+  el.innerHTML=accounts.map(a=>{
+    const p=platMap[a.plat]||platMap.ig;
+    const delta=a.count-a.prev;
+    const pct=a.prev>0?((delta/a.prev)*100):0;
+    const cls=delta>=0?'i-green':'i-red';
+    const sign=delta>=0?'+':'';
+    return `<div class="account">
+      <a href="${accURL(a)}" target="_blank" rel="noopener" class="acc-icon ${p.c}" style="text-decoration:none" title="فتح الحساب"><i class="${p.i}"></i></a>
+      <div class="acc-info">
+        <div class="acc-handle">@${a.handle}</div>
+        <div class="acc-sub"><span>${fmt(a.count)} ${p.unit}</span><span class="${cls}">${sign}${pct.toFixed(1)}%</span></div>
+      </div>
+      <div class="acc-metric">${sign}${delta}<small>آخر 7 أيام</small></div>
+    </div>`;
+  }).join('');
+}
+
+// Expose critical handlers on window so they survive partial script errors
+try{['addVideo','delVideo','editVideo','resetVideos','addAccount','delAccount','updateAccount','addAccountFromMy','goToAddAccount','accPageBtnClick','switchView','switchAccTab','saveChannel','exportCSV','importCSV','sortVideos','clearLog','addTask','toggleTask','delTask','renderTasks','setTaskStatus','editTaskTitle','editTaskDate','tkPage','toggleSegForm','addSegment','delSegment','renderSegments','toggleAudForm','addAudCountry','addAudAge','delAudAge','renderAudience'].forEach(n=>{if(typeof self[n]==='undefined'&&typeof eval(n)==='function')self[n]=eval(n);});}catch(e){}
+// claude:hot for inputs
+const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})});
+</script>
+<!-- Lock / Login overlay -->
+<div id="lockOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#060606 0%,#101010 100%);backdrop-filter:blur(10px);align-items:center;justify-content:center;flex-direction:column;padding:20px">
+  <img src="brand-mark.png" alt="" style="width:120px;height:auto;opacity:.9;margin-bottom:20px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))">
+  <div style="background:linear-gradient(145deg,#1a1a1a,#0d0d0d);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px 32px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+    <h2 id="lockTitle" style="color:#f5f5f5;margin:0 0 6px;text-align:center;font-size:20px">منصة عبدالله</h2>
+    <div id="lockSub" style="color:#888;text-align:center;font-size:13px;margin-bottom:22px">أدخل بياناتك للمتابعة</div>
+    <div id="lockSetup" style="display:none">
+      <div id="lockSetupError" style="color:#f87171;font-size:12px;text-align:center;margin-bottom:10px;min-height:16px"></div>
+      <label style="display:block;color:#aaa;font-size:12px;margin-bottom:6px">البريد الإلكتروني</label>
+      <input id="lockEmail" type="email" placeholder="you@example.com" style="width:100%;padding:11px 14px;background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f5f5f5;font-size:14px;margin-bottom:14px;direction:ltr">
+      <label style="display:block;color:#aaa;font-size:12px;margin-bottom:6px">PIN (4-6 أرقام)</label>
+      <input id="lockPinNew" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="width:100%;padding:11px 14px;background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f5f5f5;font-size:16px;margin-bottom:14px;text-align:center;letter-spacing:8px">
+      <label style="display:block;color:#aaa;font-size:12px;margin-bottom:6px">تأكيد PIN</label>
+      <input id="lockPinConfirm" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="width:100%;padding:11px 14px;background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f5f5f5;font-size:16px;margin-bottom:16px;text-align:center;letter-spacing:8px">
+      <label style="display:flex;align-items:center;gap:8px;color:#aaa;font-size:12px;margin-bottom:16px;cursor:pointer"><input id="lockRemember" type="checkbox" checked style="accent-color:#38bdf8"> حفظ بيانات تسجيل الدخول على هذا الجهاز</label>
+      <button onclick="doSetupLogin()" style="width:100%;padding:12px;background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">إنشاء حساب الدخول</button>
+    </div>
+    <div id="lockLogin" style="display:none">
+      <div id="lockEmailShown" style="text-align:center;color:#38bdf8;font-size:13px;margin-bottom:14px;direction:ltr"></div>
+      <label style="display:block;color:#aaa;font-size:12px;margin-bottom:6px">PIN</label>
+      <input id="lockPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="width:100%;padding:12px 14px;background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f5f5f5;font-size:18px;margin-bottom:14px;text-align:center;letter-spacing:10px" onkeydown="if(event.key==='Enter')doLogin()">
+      <label style="display:flex;align-items:center;gap:8px;color:#aaa;font-size:12px;margin-bottom:14px;cursor:pointer"><input id="lockRememberLogin" type="checkbox" style="accent-color:#38bdf8"> حفظ تسجيل الدخول (لا يطلب PIN في المرات القادمة)</label>
+      <div id="lockError" style="color:#f87171;font-size:12px;text-align:center;margin-bottom:10px;min-height:16px"></div>
+      <button onclick="doLogin()" style="width:100%;padding:12px;background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px">دخول</button>
+      <button onclick="resetLogin()" style="width:100%;padding:8px;background:transparent;color:#888;border:1px solid rgba(255,255,255,.1);border-radius:10px;font-size:12px;cursor:pointer">نسيت الـ PIN — إعادة تعيين</button>
+    </div>
+  </div>
+</div>
+<script>
+// Simple hash (not cryptographic, but obscures PIN in localStorage)
+function _h(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);return h.toString(36);}
+function _authData(){try{return JSON.parse(localStorage.getItem('atyaf_auth')||'null');}catch(e){return null;}}
+function _saveAuth(d){localStorage.setItem('atyaf_auth',JSON.stringify(d));}
+function showLock(){
+  const a=_authData();const ov=document.getElementById('lockOverlay');if(!ov)return;
+  ov.style.display='flex';
+  const setup=document.getElementById('lockSetup'),login=document.getElementById('lockLogin');
+  if(!a){document.getElementById('lockSub').textContent='إنشاء حساب الدخول لأول مرة';setup.style.display='';login.style.display='none';setTimeout(()=>document.getElementById('lockEmail').focus(),100);}
+  else{document.getElementById('lockSub').textContent='أدخل PIN للمتابعة';document.getElementById('lockEmailShown').textContent=a.email;setup.style.display='none';login.style.display='';setTimeout(()=>document.getElementById('lockPin').focus(),100);}
+}
+function hideLock(){document.getElementById('lockOverlay').style.display='none';}
+function doSetupLogin(){
+  const email=document.getElementById('lockEmail').value.trim();
+  const p1=document.getElementById('lockPinNew').value.trim();
+  const p2=document.getElementById('lockPinConfirm').value.trim();
+  const remember=document.getElementById('lockRemember').checked;
+  const err=document.getElementById('lockSetupError');const E=m=>{if(err)err.textContent=m;};
+  if(!email||!/^[^@]+@[^@]+\.[^@]+$/.test(email)){E('أدخل بريد إلكتروني صحيح');return;}
+  if(!/^\d{4,6}$/.test(p1)){E('PIN يجب أن يكون 4-6 أرقام');return;}
+  if(p1!==p2){E('الـ PIN غير متطابق');return;}
+  E('');
+  _saveAuth({email,pin:_h(p1),remember,ts:Date.now()});
+  if(remember)sessionStorage.setItem('atyaf_sess','1');
+  hideLock();
+}
+function doLogin(){
+  const a=_authData();if(!a)return;
+  const p=document.getElementById('lockPin').value.trim();
+  const err=document.getElementById('lockError');
+  if(_h(p)!==a.pin){err.textContent='PIN غير صحيح';document.getElementById('lockPin').value='';return;}
+  err.textContent='';
+  const remember=document.getElementById('lockRememberLogin').checked;
+  if(remember){a.remember=true;_saveAuth(a);}
+  sessionStorage.setItem('atyaf_sess','1');
+  hideLock();
+}
+function resetLogin(){localStorage.removeItem('atyaf_auth');sessionStorage.removeItem('atyaf_sess');showLock();}
+try{['checkForUpdate','lockNow','doLogin','doSetupLogin','resetLogin','showLock'].forEach(n=>{if(typeof window[n]==='undefined'&&typeof eval(n)==='function')window[n]=eval(n);});}catch(e){}
+function lockNow(){sessionStorage.removeItem('atyaf_sess');const a=_authData();if(a)a.remember=false;if(a)_saveAuth(a);showLock();}
+function checkForUpdate(){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#38bdf8,#0369a1);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;z-index:99999;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:inherit';
+  t.innerHTML='<i class="fa-solid fa-arrows-rotate fa-spin" style="margin-left:8px"></i> جاري التحديث...';
+  document.body.appendChild(t);
+  setTimeout(()=>{try{location.reload();}catch(e){window.location.href=window.location.href;}},400);
+}
+// Auto-show on load if not logged in
+(function(){
+  const a=_authData();
+  if(!a){showLock();return;}
+  const sess=sessionStorage.getItem('atyaf_sess');
+  if(sess==='1'||a.remember){sessionStorage.setItem('atyaf_sess','1');return;}
+  showLock();
+})();
+</script>
+</body>
+</html>
